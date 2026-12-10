@@ -1,13 +1,21 @@
 /**
  * ============================================================================
- * ENCHANTED FAIRY GARDEN BIRTHDAY SURPRISE FOR BHAVANA
+ * ENCHANTED FAIRY GARDEN BIRTHDAY SURPRISE (UNIVERSAL PERSONALIZED EDITION)
  * Interactive JavaScript Engine
  * ============================================================================
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // --- STORAGE KEYS ---
+  const STORAGE_KEYS = {
+    recipient: 'fairyGarden_recipientName',
+    sender: 'fairyGarden_senderName'
+  };
+
   // --- STATE CONFIGURATION ---
   const state = {
+    recipientName: '',
+    senderName: '',
     currentScreen: 1,
     totalScreens: 6,
     isMusicPlaying: false,
@@ -575,6 +583,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Keyboard navigation (Left / Right arrow keys)
   window.addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('setup-active')) return;
     if (document.getElementById('lightboxModal')?.classList.contains('active')) return;
     if (e.key === 'ArrowRight') {
       if (state.currentScreen < state.totalScreens) goToScreen(state.currentScreen + 1);
@@ -763,7 +772,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const caption = cardWrapper.querySelector('.caption-text');
         if (img && lightboxModal && lightboxImg) {
           lightboxImg.src = img.src;
-          lightboxCaption.textContent = caption ? caption.textContent : 'Bhavana 🌸';
+          const fallbackCaption = state.recipientName ? `${state.recipientName} 🌸` : 'Happy Birthday 🌸';
+          lightboxCaption.textContent = caption ? caption.textContent : fallbackCaption;
           lightboxModal.classList.add('active');
           audio.playSparkleChime();
           return;
@@ -860,22 +870,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawFortuneBtn = document.getElementById('drawFortuneBtn');
   const fortuneText = document.getElementById('fortuneText');
 
-  const gardenFortunes = [
-    "🌸 'A year where every seed of hard work you sowed blossoms into beautiful triumph!'",
-    "🌿 'May your path be lined with peace, flourishing health, and sweet laughter under sunny skies.'",
-    "🦋 'Expect enchanting breakthroughs and spontaneous adventures over the next 12 months.'",
-    "🌷 'May your heart always remain as kind, pure, and resilient as the rarest garden flower.'",
-    "✨ 'The universe is sprinkling fairy dust over all your deepest dreams and hopes this year.'",
-    "🥂 'Here is to a calendar filled with garden picnics, coffee chats, and memories to cherish forever.'",
-    "👑 'Never forget: In a world full of ordinary blossoms, you are a radiant, majestic queen, Bhavana!'"
-  ];
+  function getGardenFortunes() {
+    const recipient = state.recipientName || 'Friend';
+    const sender = state.senderName || 'Your Friend';
+    return [
+      `🌸 'A year where every seed of hard work you sowed blossoms into beautiful triumph, ${recipient}!'`,
+      `🌿 'May your path be lined with peace, flourishing health, and sweet laughter under sunny skies.'`,
+      `🦋 'Expect enchanting breakthroughs and spontaneous adventures over the next 12 months, ${recipient}.'`,
+      `🌷 'May your heart always remain as kind, pure, and resilient as the rarest garden flower.'`,
+      `✨ 'The universe is sprinkling fairy dust over all your deepest dreams and hopes this year.'`,
+      `🥂 'Here is to a calendar filled with joyful gatherings, warm smiles, and memories from ${sender} & loved ones!'`,
+      `👑 'Never forget: In a world full of ordinary blossoms, you are a radiant, one-of-a-kind treasure, ${recipient}!'`
+    ];
+  }
 
   let lastFortuneIndex = -1;
 
-  function drawNewFortune() {
+  function drawNewFortune(silent = false) {
     if (!fortuneText) return;
-    audio.playSparkleChime();
+    if (!silent) {
+      audio.playSparkleChime();
+      spawnFloatingHeart(undefined, undefined, '🔮');
+    }
 
+    const gardenFortunes = getGardenFortunes();
     let newIndex;
     do {
       newIndex = Math.floor(Math.random() * gardenFortunes.length);
@@ -887,13 +905,11 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       fortuneText.textContent = gardenFortunes[newIndex];
       fortuneText.style.opacity = '1';
-    }, 200);
-
-    spawnFloatingHeart(undefined, undefined, '🔮');
+    }, silent ? 0 : 200);
   }
 
   if (drawFortuneBtn) {
-    drawFortuneBtn.addEventListener('click', drawNewFortune);
+    drawFortuneBtn.addEventListener('click', () => drawNewFortune(false));
   }
 
   if (fireConfettiBtn) {
@@ -940,6 +956,237 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Initial draw of a fairy garden fortune
-  drawNewFortune();
+  // --- UNIVERSAL PERSONALIZATION ENGINE (NAME ENTRY + SESSION STORAGE) ---
+  const personalizeForm = document.getElementById('personalizeForm');
+  const recipientNameInput = document.getElementById('recipientNameInput');
+  const senderNameInput = document.getElementById('senderNameInput');
+  const recipientError = document.getElementById('recipientError');
+  const senderError = document.getElementById('senderError');
+  const editNamesBtn = document.getElementById('editNamesBtn');
+  const resumeSessionContainer = document.getElementById('resumeSessionContainer');
+  const resumeSessionBtn = document.getElementById('resumeSessionBtn');
+  const resumeSessionText = document.getElementById('resumeSessionText');
+
+  function formatPossessive(name) {
+    return /s$/i.test(name) ? `${name}'` : `${name}'s`;
+  }
+
+  function applyPersonalization(recipient, sender) {
+    const cleanRecipient = recipient.trim();
+    const cleanSender = sender.trim();
+
+    state.recipientName = cleanRecipient;
+    state.senderName = cleanSender;
+
+    // Save in sessionStorage for reuse during session
+    try {
+      sessionStorage.setItem(STORAGE_KEYS.recipient, cleanRecipient);
+      sessionStorage.setItem(STORAGE_KEYS.sender, cleanSender);
+    } catch (err) {
+      // Ignore storage quota errors in restricted environments
+    }
+
+    // Update page title safely
+    document.title = `Happy Birthday ${cleanRecipient}! 🌸 | Enchanted Fairy Garden`;
+
+    // Replace all recipient name placeholders
+    document.querySelectorAll('.recipient-name').forEach(el => {
+      el.textContent = cleanRecipient;
+    });
+
+    // Replace all possessive recipient placeholders (e.g. "Maya's")
+    const possessiveName = formatPossessive(cleanRecipient);
+    document.querySelectorAll('.recipient-possessive').forEach(el => {
+      el.textContent = possessiveName;
+    });
+
+    // Replace all sender name placeholders
+    document.querySelectorAll('.sender-name').forEach(el => {
+      el.textContent = cleanSender;
+    });
+
+    // Refresh personalized fortune text
+    drawNewFortune(true);
+  }
+
+  function showInputError(inputEl, errorEl, message) {
+    if (errorEl) errorEl.textContent = message;
+    if (inputEl) {
+      inputEl.classList.remove('is-invalid');
+      // Force reflow so shake animation replays on repeated invalid submits
+      void inputEl.offsetWidth;
+      inputEl.classList.add('is-invalid');
+      inputEl.setAttribute('aria-invalid', 'true');
+    }
+  }
+
+  function clearInputError(inputEl, errorEl) {
+    if (errorEl) errorEl.textContent = '';
+    if (inputEl) {
+      inputEl.classList.remove('is-invalid');
+      inputEl.removeAttribute('aria-invalid');
+    }
+  }
+
+  function resetExperienceState() {
+    // Reset Screen 2 candles
+    candles.forEach(candle => candle.classList.remove('blown-out'));
+    state.candlesExtinguished = 0;
+    if (wishRevealBox) wishRevealBox.style.display = 'none';
+    if (blowCandlesBtn) blowCandlesBtn.style.display = 'inline-flex';
+    if (relightCandlesBtn) relightCandlesBtn.style.display = 'none';
+
+    // Reset Screen 3 envelope state
+    if (unfoldedLetter) unfoldedLetter.style.display = 'none';
+    if (envelopeElement) envelopeElement.style.display = 'flex';
+
+    // Reset Screen 4 flipped Polaroids
+    polaroidWrappers.forEach(wrapper => wrapper.classList.remove('flipped'));
+
+    // Reset Screen 5 unlocked reason cards
+    state.unlockedReasons.clear();
+    reasonCards.forEach(card => {
+      card.classList.remove('unlocked');
+      const badge = card.querySelector('.status-badge');
+      if (badge) badge.textContent = 'Locked 🔒';
+    });
+    if (allReasonsUnlockedBanner) allReasonsUnlockedBanner.style.display = 'none';
+    updateReasonsProgress();
+  }
+
+  function launchPersonalizedExperience(recipient, sender) {
+    const namesChanged =
+      recipient.trim() !== state.recipientName || sender.trim() !== state.senderName;
+    if (namesChanged) {
+      resetExperienceState();
+    }
+
+    applyPersonalization(recipient, sender);
+
+    // Ensure celebration starts on Screen 1
+    screens.forEach(s => s.classList.remove('active'));
+    state.currentScreen = 1;
+    const screenOne = document.getElementById('screen-1');
+    if (screenOne) screenOne.classList.add('active');
+    updateNavControls();
+
+    // Exit setup mode and reveal the 6-screen Fairy Garden experience
+    document.body.classList.remove('setup-active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Celebratory entrance effects
+    audio.playSparkleChime();
+    launchConfetti(90, window.innerWidth / 2, window.innerHeight * 0.45);
+    burstManyHearts(12);
+  }
+
+  if (recipientNameInput) {
+    recipientNameInput.addEventListener('input', () => {
+      if (recipientNameInput.value.trim().length > 0) {
+        clearInputError(recipientNameInput, recipientError);
+      }
+    });
+  }
+
+  if (senderNameInput) {
+    senderNameInput.addEventListener('input', () => {
+      if (senderNameInput.value.trim().length > 0) {
+        clearInputError(senderNameInput, senderError);
+      }
+    });
+  }
+
+  if (personalizeForm) {
+    personalizeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const recipientVal = recipientNameInput ? recipientNameInput.value.trim() : '';
+      const senderVal = senderNameInput ? senderNameInput.value.trim() : '';
+
+      let isValid = true;
+      let firstInvalidEl = null;
+
+      if (!recipientVal) {
+        showInputError(
+          recipientNameInput,
+          recipientError,
+          "🌸 Please enter the birthday person's name to continue."
+        );
+        isValid = false;
+        firstInvalidEl = recipientNameInput;
+      } else {
+        clearInputError(recipientNameInput, recipientError);
+      }
+
+      if (!senderVal) {
+        showInputError(
+          senderNameInput,
+          senderError,
+          '🌿 Please enter your name so they know who sent this surprise.'
+        );
+        isValid = false;
+        if (!firstInvalidEl) firstInvalidEl = senderNameInput;
+      } else {
+        clearInputError(senderNameInput, senderError);
+      }
+
+      if (!isValid) {
+        if (firstInvalidEl) firstInvalidEl.focus();
+        return;
+      }
+
+      launchPersonalizedExperience(recipientVal, senderVal);
+    });
+  }
+
+  // Check sessionStorage for previously saved names in this tab
+  try {
+    const savedRecipient = sessionStorage.getItem(STORAGE_KEYS.recipient);
+    const savedSender = sessionStorage.getItem(STORAGE_KEYS.sender);
+    if (savedRecipient && savedSender && resumeSessionContainer && resumeSessionText) {
+      resumeSessionText.textContent = `✨ Continue surprise for ${savedRecipient} (from ${savedSender})`;
+      resumeSessionContainer.style.display = 'flex';
+    }
+  } catch (err) {
+    // Session storage unavailable
+  }
+
+  if (resumeSessionBtn) {
+    resumeSessionBtn.addEventListener('click', () => {
+      try {
+        const currentSavedRecipient = sessionStorage.getItem(STORAGE_KEYS.recipient) || state.recipientName;
+        const currentSavedSender = sessionStorage.getItem(STORAGE_KEYS.sender) || state.senderName;
+        if (currentSavedRecipient && currentSavedSender) {
+          launchPersonalizedExperience(currentSavedRecipient, currentSavedSender);
+        }
+      } catch (err) {
+        if (state.recipientName && state.senderName) {
+          launchPersonalizedExperience(state.recipientName, state.senderName);
+        }
+      }
+    });
+  }
+
+  // Allow switching back to Personalize screen anytime from top navigation
+  if (editNamesBtn) {
+    editNamesBtn.addEventListener('click', () => {
+      if (recipientNameInput && state.recipientName) recipientNameInput.value = state.recipientName;
+      if (senderNameInput && state.senderName) senderNameInput.value = state.senderName;
+      clearInputError(recipientNameInput, recipientError);
+      clearInputError(senderNameInput, senderError);
+
+      // Update resume pill if storage has names
+      if (state.recipientName && state.senderName && resumeSessionContainer && resumeSessionText) {
+        resumeSessionText.textContent = `✨ Continue surprise for ${state.recipientName} (from ${state.senderName})`;
+        resumeSessionContainer.style.display = 'flex';
+      }
+
+      document.body.classList.add('setup-active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      audio.playSparkleChime();
+    });
+  }
+
+  // Initial silent draw of a fairy garden fortune
+  drawNewFortune(true);
 });

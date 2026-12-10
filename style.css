@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ENCHANTED FAIRY GARDEN BIRTHDAY CELEBRATION FOR BHAVANA
+   ENCHANTED FAIRY GARDEN BIRTHDAY CELEBRATION (UNIVERSAL PERSONALIZED)
    Palette: Soft Pastel Pink, Lavender, Mint Green, Cream & Twilight Emerald
    ========================================================================== */
 
@@ -421,7 +421,13 @@ body.fairy-garden-theme {
   color: #fff;
 }
 
-/* Sound Toggle Pill Button */
+/* Sound & Action Toggle Pill Buttons */
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .pill-btn {
   display: inline-flex;
   align-items: center;
@@ -1070,10 +1076,15 @@ body.fairy-garden-theme {
 
 .cake-tag-text {
   font-family: var(--font-cursive);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: #0b1513;
-  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.85);
+  max-width: 175px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 8px;
 }
 
 .floral-pearls {
@@ -2153,5 +2164,233 @@ body.fairy-garden-theme {
 
   .seal-icon {
     font-size: 1.5rem;
+  }
+
+  .edit-names-label {
+    display: none;
+  }
+
+  .setup-card {
+    padding: 28px 20px;
+  }
+
+  .setup-title {
+    font-size: 1.85rem;
+  }
+}
+
+/* ==========================================================================
+   PERSONALIZED NAME ENTRY SCREEN (ENCHANTED GARDEN WELCOME GATE)
+   ========================================================================== */
+body.setup-active .top-nav,
+body.setup-active .presentation-wrapper,
+body.setup-active .garden-nav-bar {
+  display: none !important;
+}
+
+body:not(.setup-active) .setup-screen-wrapper {
+  display: none !important;
+}
+
+.setup-screen-wrapper {
+  position: relative;
+  z-index: 20;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 18px 32px;
+  animation: fadeInPop 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.setup-card {
+  width: 100%;
+  max-width: 540px;
+  padding: 36px 34px 30px;
+  text-align: center;
+  border: 1px solid var(--garden-glass-border-pink);
+  background: linear-gradient(155deg, rgba(22, 42, 34, 0.82), rgba(16, 26, 36, 0.88));
+  box-shadow: 0 24px 64px rgba(5, 14, 11, 0.78), 0 0 42px rgba(244, 114, 182, 0.18), 0 0 32px rgba(110, 231, 183, 0.14);
+  position: relative;
+}
+
+.setup-floral-top {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: 1.45rem;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 2px 10px rgba(244, 114, 182, 0.45));
+}
+
+.setup-floral-top span {
+  animation: rosePulse 3.2s infinite alternate ease-in-out;
+}
+
+.setup-floral-top span:nth-child(2) { animation-delay: -0.6s; }
+.setup-floral-top span:nth-child(3) { animation-delay: -1.2s; }
+.setup-floral-top span:nth-child(4) { animation-delay: -1.8s; }
+.setup-floral-top span:nth-child(5) { animation-delay: -2.4s; }
+
+.setup-badge {
+  margin-bottom: 14px;
+}
+
+.setup-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4.5vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.setup-subtitle {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--cream-soft);
+  opacity: 0.9;
+  margin-bottom: 26px;
+}
+
+.setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--mint-light);
+  letter-spacing: 0.3px;
+}
+
+.required-star {
+  color: var(--rose-pink);
+  font-weight: 700;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.garden-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 44px 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(10, 22, 18, 0.72);
+  border: 1.5px solid var(--garden-glass-border);
+  color: var(--cream-soft);
+  font-family: var(--font-main);
+  font-size: 16px;
+  outline: none;
+  transition: var(--trans-smooth);
+}
+
+.garden-input::placeholder {
+  color: rgba(209, 250, 229, 0.45);
+}
+
+.garden-input:focus {
+  border-color: var(--mint-glow);
+  background: rgba(14, 30, 24, 0.9);
+  box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.18), 0 0 18px rgba(244, 114, 182, 0.2);
+}
+
+.garden-input.is-invalid {
+  border-color: var(--rose-pink);
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.25);
+  animation: gentleShake 0.4s ease;
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.input-accent-icon {
+  position: absolute;
+  right: 14px;
+  font-size: 1.1rem;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.input-error-msg {
+  min-height: 18px;
+  font-size: 0.82rem;
+  color: var(--pastel-pink);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.setup-submit-btn {
+  width: 100%;
+  padding: 15px 24px;
+  font-size: 1.06rem;
+  margin-top: 6px;
+}
+
+.resume-session-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.resume-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.setup-footer-note {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--garden-glass-border);
+  font-size: 0.82rem;
+  color: var(--pastel-lavender);
+  opacity: 0.85;
+}
+
+.sender-highlight {
+  color: var(--pastel-pink);
+  font-weight: 600;
+}
+
+.finale-sender-dedication {
+  font-size: 1.02rem;
+  color: var(--mint-light);
+  margin-bottom: 22px;
+  letter-spacing: 0.2px;
+}
+
+@media (max-width: 768px) {
+  .setup-screen-wrapper {
+    padding: 36px 14px 24px;
+  }
+
+  .setup-card {
+    padding: 30px 22px 24px;
+  }
+
+  .edit-names-btn {
+    padding: 6px 10px;
   }
 }

@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Happy Birthday Bhavana 🌸 | Enchanted Fairy Garden</title>
-  <meta name="description" content="An enchanted fairy garden birthday celebration created especially for Bhavana.">
+  <title>Happy Birthday! 🌸 | Enchanted Fairy Garden Surprise</title>
+  <meta name="description" content="A universal enchanted fairy garden birthday celebration personalized for someone special.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="fairy-garden-theme">
+<body class="fairy-garden-theme setup-active">
   <!-- Dynamic Background Canvases: Twinkling Fireflies & Floating Flower Petals -->
   <canvas id="starsCanvas"></canvas>
   <canvas id="confettiCanvas"></canvas>
@@ -66,11 +66,95 @@
   <div class="ambient-glow glow-3" aria-hidden="true"></div>
   <div class="ambient-glow glow-4" aria-hidden="true"></div>
 
+  <!-- ================= PERSONALIZED NAME ENTRY SCREEN ================= -->
+  <section class="setup-screen-wrapper" id="setupScreen" aria-label="Personalize Birthday Surprise">
+    <div class="setup-card glass-card">
+      <div class="setup-floral-top" aria-hidden="true">
+        <span>🌿</span><span>🌸</span><span>🦋</span><span>🌷</span><span>🌿</span>
+      </div>
+
+      <div class="badge-pill garden-badge setup-badge">
+        <span>✨</span>
+        <span>Enchanted Birthday Wonderland</span>
+        <span>🌸</span>
+      </div>
+
+      <h1 class="setup-title">
+        Personalize Your <br>
+        <span class="glow-text gradient-title">Fairy Garden Surprise</span>
+      </h1>
+
+      <p class="setup-subtitle">
+        Enter the names below to weave a magical, one-of-a-kind birthday journey filled with blooming flowers, fairy lights, and heartfelt wishes.
+      </p>
+
+      <form id="personalizeForm" class="setup-form" novalidate>
+        <div class="form-group">
+          <label for="recipientNameInput" class="form-label">
+            <span>🎂</span>
+            <span>Birthday Person's Name</span>
+            <span class="required-star" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="recipientNameInput"
+              class="garden-input"
+              placeholder="e.g., Maya, Liam, Sophia..."
+              maxlength="40"
+              autocomplete="off"
+              required
+              aria-describedby="recipientError"
+            >
+            <span class="input-accent-icon" aria-hidden="true">🌸</span>
+          </div>
+          <p class="input-error-msg" id="recipientError" role="alert" aria-live="polite"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="senderNameInput" class="form-label">
+            <span>💌</span>
+            <span>Your Name (Sender)</span>
+            <span class="required-star" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="senderNameInput"
+              class="garden-input"
+              placeholder="e.g., Alex, Priya, Your Bestie..."
+              maxlength="40"
+              autocomplete="off"
+              required
+              aria-describedby="senderError"
+            >
+            <span class="input-accent-icon" aria-hidden="true">🌿</span>
+          </div>
+          <p class="input-error-msg" id="senderError" role="alert" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-glow setup-submit-btn" id="createSurpriseBtn">
+          <span>Create Your Surprise ✨</span>
+        </button>
+
+        <div class="resume-session-container" id="resumeSessionContainer" style="display: none;">
+          <button type="button" class="btn btn-outline-sm resume-btn" id="resumeSessionBtn">
+            <span id="resumeSessionText">✨ Continue previous surprise</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="setup-footer-note">
+        <span>🦋 Reusable for anyone's special day • Instant magic</span>
+      </div>
+    </div>
+  </section>
+
   <!-- Header Controls -->
   <header class="top-nav">
     <div class="logo-tag">
       <span class="sparkle-icon">🌸</span>
-      <span class="logo-text">Bhavana's Secret Garden</span>
+      <span class="logo-text" id="navGardenTitle"><span class="recipient-possessive">Your</span> Secret Garden</span>
     </div>
 
     <!-- Stepper Navigation Dots with Floral Accents -->
@@ -101,11 +185,15 @@
       </button>
     </div>
 
-    <!-- Sound & Atmosphere Toggle -->
+    <!-- Sound & Personalize Toggle -->
     <div class="top-actions">
+      <button id="editNamesBtn" class="pill-btn edit-names-btn" title="Personalize for someone else" aria-label="Change Names">
+        <span>✏️</span>
+        <span class="edit-names-label">Names</span>
+      </button>
       <button id="musicToggleBtn" class="pill-btn music-btn" aria-label="Toggle Dreamy Garden Music">
         <span class="music-icon" id="musicIcon">🎵</span>
-        <span class="music-label">Garden Melodies <span class="music-status">Off</span></span>
+        <span class="music-label">Melodies <span class="music-status">Off</span></span>
         <div class="sound-wave" id="soundWave" aria-hidden="true">
           <span></span><span></span><span></span>
         </div>
@@ -127,11 +215,11 @@
 
         <h1 class="main-title">
           Happy Birthday, <br>
-          <span class="glow-text gradient-title">Bhavana! 🌸✨</span>
+          <span class="glow-text gradient-title"><span class="recipient-name">Friend</span>! 🌸✨</span>
         </h1>
 
         <p class="welcome-subtitle">
-          Beyond this enchanted floral gate lies a hidden fairy sanctuary blooming with warmth, sweet memories, and sparkling birthday wonders created just for you.
+          Beyond this enchanted floral gate lies a hidden fairy sanctuary blooming with warmth, sweet memories, and sparkling birthday wonders crafted with love by <span class="sender-highlight sender-name">Your Friend</span>.
         </p>
 
         <!-- Enchanted Floral Garden Gate Arch Motif -->
@@ -146,7 +234,7 @@
               <span class="gate-flower f4">🌼</span>
               <span class="gate-flower f5">🌸</span>
             </div>
-            
+
             <!-- Interactive Garden Gift Box / Blooming Heart Bud -->
             <div class="interactive-box-container">
               <div class="floating-gift garden-gift" id="introGiftBox" title="Tap the enchanted gift for fairy sparkles!">
@@ -186,7 +274,7 @@
         </div>
 
         <h2 class="section-title">
-          Make a Secret Wish, <span class="glow-text">Bhavana!</span> 🕯️🌸
+          Make a Secret Wish, <span class="glow-text"><span class="recipient-name">Friend</span>!</span> 🕯️🌸
         </h2>
         <p class="section-subtitle">
           Surrounded by blooming roses and glowing fairy lights, make a wish from your heart and tap the candles to blow them out!
@@ -195,7 +283,7 @@
         <!-- Fairy Garden Birthday Cake Stage -->
         <div class="cake-stage garden-cake-stage">
           <div class="cake-glow-halo floral-halo"></div>
-          
+
           <!-- Surrounding Floral Garland & Leaves -->
           <div class="cake-surrounding-foliage">
             <span class="leaf leaf-1">🌿</span>
@@ -242,7 +330,7 @@
             <div class="cake-tier tier-mid fairy-tier-mid">
               <div class="tier-decor">
                 <span class="ribbon-line vine-line"></span>
-                <span class="cake-tag-text">Bhavana 🌸</span>
+                <span class="cake-tag-text"><span class="recipient-name">Friend</span> 🌸</span>
               </div>
               <div class="frosting-drips garden-frosting">
                 <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -267,7 +355,7 @@
             <span class="wish-icon">🌸✨</span>
             <h3>Candles Blown Out! Your Wish Took Flight! 🦋</h3>
             <p id="wishMessageText">
-              "May every single wish you made today blossom into your sweetest reality this year. You deserve all the blossoms and stars in the universe, Bhavana!"
+              "May every single wish you made today blossom into your sweetest reality this year. You deserve all the blossoms and stars in the universe, <span class="recipient-name">Friend</span>!"
             </p>
           </div>
         </div>
@@ -295,7 +383,7 @@
           A Letter From The Heart <span class="glow-text">For You</span> 🌸
         </h2>
         <p class="section-subtitle">
-          Wrapped with botanical vines and sealed with a blooming rose. Tap the wax seal to unfurl the friendship letter.
+          Wrapped with botanical vines and sealed with a blooming rose. Tap the wax seal to unfurl the special letter from <span class="sender-highlight sender-name">Your Friend</span>.
         </p>
 
         <!-- Interactive Floral Wax Sealed Envelope & Letter -->
@@ -313,7 +401,7 @@
               <div class="envelope-pocket floral-pocket"></div>
               <div class="wax-seal floral-seal" id="waxSeal" title="Click to break seal & open letter">
                 <span class="seal-icon">🌸</span>
-                <span class="seal-label">For Bhavana</span>
+                <span class="seal-label">For <span class="recipient-name">You</span></span>
               </div>
               <div class="envelope-instruction garden-instruction">
                 <span>✉️ Click floral seal to open</span>
@@ -330,21 +418,21 @@
               <div class="letter-header">
                 <span class="letter-date">Today & Always 🌸 In Our Secret Garden</span>
                 <div class="letter-stamp floral-stamp">
-                  <span>🌸 Besties Forever</span>
+                  <span>🌸 From <span class="sender-name">Your Friend</span></span>
                 </div>
               </div>
 
               <div class="letter-body">
-                <p class="letter-greeting">Dearest Bhavana,</p>
+                <p class="letter-greeting">Dearest <span class="recipient-name">Friend</span>,</p>
 
                 <p>
-                  Happy Birthday to the one person who brings an instant rush of joy, warmth, and chaotic laughter wherever she goes!
+                  Happy Birthday to the one person who brings an instant rush of joy, warmth, and unforgettable laughter wherever you go!
                 </p>
                 <p>
-                  Having you in my life is one of the greatest blessings I will never stop being thankful for. You have this rare, golden way of making anyone feel heard, valued, and safe. Whenever life gets overwhelming, one chat with you makes everything feel gentle and manageable again.
+                  Having you in my life is one of the greatest blessings I will never stop being thankful for. You have this rare, golden way of making anyone feel heard, valued, and safe. Whenever life gets overwhelming, one moment with you makes everything feel gentle and bright again.
                 </p>
                 <p>
-                  From our silly, crying-with-laughter moments to the quiet late-night talks where we unpack our deepest thoughts, every single memory with you is etched like pure gold in my heart. You inspire me with your resilience, your kindness, and how effortlessly radiant you are just by being your authentic self.
+                  From our silly, crying-with-laughter moments to the quiet late-night talks where we share our deepest dreams, every single memory with you is etched like pure gold in my heart. You inspire me with your resilience, your kindness, and how effortlessly radiant you are just by being your authentic self.
                 </p>
                 <p>
                   I hope this new chapter of your life treats you with the same infinite sweetness, care, and excitement that you pour into everyone around you. Chase those big dreams, eat all the cake, dance like nobody’s watching, and remember that no matter how far we wander, I’m always cheering the loudest for you!
@@ -352,7 +440,7 @@
 
                 <p class="letter-signoff">
                   With all the love in the universe, <br>
-                  <span class="handwritten-signature">Your Best Friend Forever & Always 🌸✨</span>
+                  <span class="handwritten-signature">Forever yours, <span class="sender-name">Your Best Friend</span> 🌸✨</span>
                 </p>
               </div>
 
@@ -378,7 +466,7 @@
         </div>
 
         <h2 class="section-title">
-          Treasured Memories in the <span class="glow-text">Fairy Scrapbook</span> 🌿✨
+          Treasured Memories in <span class="glow-text"><span class="recipient-possessive">Your</span> Fairy Scrapbook</span> 🌿✨
         </h2>
         <p class="section-subtitle">
           Pressed botanical flowers, vintage scrapbook tapes, and captured smiles. Tap any Polaroid to flip it for secret diary notes!
@@ -386,7 +474,7 @@
 
         <!-- Gallery Controls -->
         <div class="gallery-toolbar">
-          <label class="custom-file-upload btn btn-outline-sm garden-upload-btn" title="Upload custom photos for Bhavana">
+          <label class="custom-file-upload btn btn-outline-sm garden-upload-btn" title="Upload custom photos to the scrapbook">
             <input type="file" id="photoUploadInput" accept="image/*" multiple>
             <span>📷 Add Your Real Photos to Scrapbook</span>
           </label>
@@ -436,7 +524,7 @@
                   <div class="polaroid-image-frame">
                     <img
                       src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
-                      alt="Radiant Bhavana Smile" class="polaroid-img"
+                      alt="Radiant birthday smile" class="polaroid-img"
                       onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80'">
                     <span class="expand-indicator">🔍</span>
                   </div>
@@ -448,8 +536,8 @@
                 <div class="card-back scrapbook-back">
                   <div class="back-note">
                     <h4>Pure Sunshine ✨</h4>
-                    <p>"Your smile lights up the room faster than anything else. Never let anything dim that glow!"</p>
-                    <span class="back-tag">#QueenBhavana</span>
+                    <p>"Your smile lights up the room faster than anything else. Never let anything dim that glow, <span class="recipient-name">Friend</span>!"</p>
+                    <span class="back-tag">#PureSunshine</span>
                   </div>
                 </div>
               </div>
@@ -509,7 +597,7 @@
                   <div class="back-note">
                     <h4>My Safe Haven 🌿</h4>
                     <p>"Through thick and thin, stormy days or triumphs, you’ve been my steady rock."</p>
-                    <span class="back-tag">#SoulSister</span>
+                    <span class="back-tag">#TrueKindred</span>
                   </div>
                 </div>
               </div>
@@ -538,8 +626,8 @@
                 <div class="card-back scrapbook-back">
                   <div class="back-note">
                     <h4>Life of the Party 🎉</h4>
-                    <p>"Nobody hypes me up like you do, Bhavana! Here is to hundreds more celebrations together."</p>
-                    <span class="back-tag">#HypemanForLife</span>
+                    <p>"Nobody hypes me up like you do, <span class="recipient-name">Friend</span>! Here is to hundreds more celebrations together."</p>
+                    <span class="back-tag">#AlwaysCelebrating</span>
                   </div>
                 </div>
               </div>
@@ -562,14 +650,14 @@
                   </div>
                   <div class="polaroid-caption">
                     <p class="caption-text">Forever & Always, Bestie 🦋</p>
-                    <span class="caption-date">Evergreen Friendship</span>
+                    <span class="caption-date">Evergreen Bond</span>
                   </div>
                 </div>
                 <div class="card-back scrapbook-back">
                   <div class="back-note">
                     <h4>To Eternity 🌸</h4>
-                    <p>"No matter where life takes us, remember you have a friend for life right here in our secret garden."</p>
-                    <span class="back-tag">#ForeverBhavana</span>
+                    <p>"No matter where life takes us, remember you have <span class="sender-name">me</span> cheering for you right here in our secret garden."</p>
+                    <span class="back-tag">#ForeverFriends</span>
                   </div>
                 </div>
               </div>
@@ -580,7 +668,7 @@
       </div>
     </section>
 
-    <!-- ================= SCREEN 5: REASONS WHY SHE IS SPECIAL (FLORAL CARDS & HEARTS) ================= -->
+    <!-- ================= SCREEN 5: REASONS WHY YOU ARE SPECIAL (FLORAL CARDS & HEARTS) ================= -->
     <section class="screen-panel" id="screen-5" data-screen-index="5">
       <div class="screen-content reasons-layout">
         <div class="badge-pill garden-badge">
@@ -588,7 +676,7 @@
         </div>
 
         <h2 class="section-title">
-          Why You Are <span class="glow-text">One In 8 Billion</span> 🌿💫
+          Why <span class="recipient-name">Friend</span> Is <span class="glow-text">One In 8 Billion</span> 🌿💫
         </h2>
         <p class="section-subtitle">
           Tap each glowing floral card to watch it bloom and unlock all the reasons that make you truly irreplaceable!
@@ -655,7 +743,7 @@
             <p class="reason-preview">Tap to blossom...</p>
             <div class="reason-details">
               <p>
-                Your laugh is music to everyone's ears! When you start giggling, it's physically impossible not to
+                Your laugh is music to everyone's ears! When you start laughing, it's physically impossible not to
                 smile. Our inside jokes are absolute national treasures.
               </p>
             </div>
@@ -674,7 +762,7 @@
             <div class="reason-details">
               <p>
                 You never just hear words; you listen with your whole heart. You notice when someone is quiet, you
-                remember little details, and you always offer thoughtful advice.
+                remember little details, and you always offer thoughtful care.
               </p>
             </div>
             <div class="card-heart-pulse">💖</div>
@@ -692,7 +780,7 @@
             <div class="reason-details">
               <p>
                 No matter what obstacles come your way, you handle them with strength, intelligence, and poise. You
-                inspire me daily to face life with the same courage.
+                inspire everyone around you to face life with the same courage.
               </p>
             </div>
             <div class="card-heart-pulse">💖</div>
@@ -705,11 +793,11 @@
               <span class="reason-icon floral-icon">👑</span>
               <span class="status-badge garden-badge-status">Locked 🔒</span>
             </div>
-            <h3 class="reason-title">6. Simply Being Bhavana</h3>
+            <h3 class="reason-title">6. Simply Being <span class="recipient-name">You</span></h3>
             <p class="reason-preview">Tap to blossom...</p>
             <div class="reason-details">
               <p>
-                There is only one Bhavana in this entire universe, and she is magnificent. Never change who you are,
+                There is only one <span class="recipient-name">you</span> in this entire universe, and you are magnificent. Never change who you are,
                 because you are effortlessly wonderful.
               </p>
             </div>
@@ -723,7 +811,7 @@
           <div class="achievement-icon">🌸🏆✨</div>
           <div class="achievement-info">
             <h3>All Garden Reasons Unlocked! You Are A True Rare Blossom!</h3>
-            <p>Bhavana, you are a masterpiece of kindness, wit, and beauty. The garden shines forever with you!</p>
+            <p><span class="recipient-name">Friend</span>, you are a masterpiece of kindness, wit, and warmth. The garden shines forever with you!</p>
           </div>
         </div>
       </div>
@@ -738,7 +826,7 @@
 
         <h2 class="section-title main-finale-title">
           Happiest Birthday Ever, <br>
-          <span class="glow-text gradient-title">Bhavana! 🌸✨</span>
+          <span class="glow-text gradient-title"><span class="recipient-name">Friend</span>! 🌸✨</span>
         </h2>
 
         <p class="section-subtitle">
@@ -753,13 +841,16 @@
             <h3 class="grand-heading">May Your Life Forever Bloom in Splendor! 🥂🌿</h3>
             <p class="grand-message">
               "Keep shining, keep laughing, and keep dreaming the grandest dreams. The universe has such breathtaking
-              things in store for you, Bhavana. Thank you for being you, and thank you for being the sweetest, most magical friend!"
+              things in store for you, <span class="recipient-name">Friend</span>. Thank you for being you, and thank you for bringing so much magic into the world!"
+            </p>
+            <p class="finale-sender-dedication">
+              — Sent with endless love & birthday wishes from <strong class="sender-highlight sender-name">Your Friend</strong> 💖✨
             </p>
 
             <!-- Dynamic Garden Fortune / Birthday Blessing Generator -->
             <div class="fortune-widget garden-fortune-widget" id="fortuneWidget">
               <div class="fortune-box">
-                <span class="fortune-label">🌸 Bhavana's Garden Blessing for Today:</span>
+                <span class="fortune-label">🌸 <span class="recipient-possessive">Your</span> Garden Blessing for Today:</span>
                 <p class="fortune-text" id="fortuneText">
                   "Click the button below to draw an inspired fairy garden blessing!"
                 </p>
@@ -813,7 +904,7 @@
       <button class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close zoom modal">✕</button>
       <div class="lightbox-polaroid scrapbook-polaroid">
         <div class="washi-tape tape-mint"></div>
-        <img src="" alt="Enlarged photo of Bhavana" id="lightboxImg" class="lightbox-img">
+        <img src="" alt="Enlarged birthday memory photo" id="lightboxImg" class="lightbox-img">
         <p class="lightbox-caption" id="lightboxCaption"></p>
       </div>
     </div>
