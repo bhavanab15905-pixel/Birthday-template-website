@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Happy Birthday Bhavana 🌸 | Enchanted Fairy Garden</title>
+  <meta name="description" content="An enchanted fairy garden birthday celebration created especially for Bhavana.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="fairy-garden-theme">
+  <!-- Dynamic Background Canvases: Twinkling Fireflies & Floating Flower Petals -->
+  <canvas id="starsCanvas"></canvas>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Hanging Glowing Fairy Lights Garland -->
+  <div class="fairy-lights-garland" aria-hidden="true">
+    <div class="fairy-wire"></div>
+    <div class="fairy-light bulb-pink"></div>
+    <div class="fairy-light bulb-mint"></div>
+    <div class="fairy-light bulb-gold"></div>
+    <div class="fairy-light bulb-lavender"></div>
+    <div class="fairy-light bulb-cream"></div>
+    <div class="fairy-light bulb-pink"></div>
+    <div class="fairy-light bulb-mint"></div>
+    <div class="fairy-light bulb-gold"></div>
+    <div class="fairy-light bulb-lavender"></div>
+    <div class="fairy-light bulb-pink"></div>
+    <div class="fairy-light bulb-cream"></div>
+    <div class="fairy-light bulb-mint"></div>
+  </div>
+
+  <!-- Ambient Enchanted Garden Butterflies -->
+  <div class="butterflies-container" aria-hidden="true">
+    <div class="butterfly b1">
+      <div class="wing left"></div>
+      <div class="wing right"></div>
+    </div>
+    <div class="butterfly b2">
+      <div class="wing left"></div>
+      <div class="wing right"></div>
+    </div>
+    <div class="butterfly b3">
+      <div class="wing left"></div>
+      <div class="wing right"></div>
+    </div>
+    <div class="butterfly b4">
+      <div class="wing left"></div>
+      <div class="wing right"></div>
+    </div>
+    <div class="butterfly b5">
+      <div class="wing left"></div>
+      <div class="wing right"></div>
+    </div>
+  </div>
+
+  <!-- Ambient Garden Glow Orbs (Soft Mint, Rose Pink & Lavender) -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+  <div class="ambient-glow glow-4" aria-hidden="true"></div>
+
+  <!-- Header Controls -->
+  <header class="top-nav">
+    <div class="logo-tag">
+      <span class="sparkle-icon">🌸</span>
+      <span class="logo-text">Bhavana's Secret Garden</span>
+    </div>
+
+    <!-- Stepper Navigation Dots with Floral Accents -->
+    <div class="stepper-dots" role="tablist" aria-label="Garden surprises progress">
+      <button class="step-dot active" data-step="1" title="Garden Gate" role="tab" aria-selected="true"
+        aria-label="Screen 1: Welcome">
+        <span class="dot-num">1</span>
+      </button>
+      <button class="step-dot" data-step="2" title="Garden Cake" role="tab" aria-selected="false"
+        aria-label="Screen 2: Birthday Cake">
+        <span class="dot-num">2</span>
+      </button>
+      <button class="step-dot" data-step="3" title="Floral Letter" role="tab" aria-selected="false"
+        aria-label="Screen 3: Friendship Letter">
+        <span class="dot-num">3</span>
+      </button>
+      <button class="step-dot" data-step="4" title="Garden Scrapbook" role="tab" aria-selected="false"
+        aria-label="Screen 4: Photo Gallery">
+        <span class="dot-num">4</span>
+      </button>
+      <button class="step-dot" data-step="5" title="Floral Reasons" role="tab" aria-selected="false"
+        aria-label="Screen 5: Special Reasons">
+        <span class="dot-num">5</span>
+      </button>
+      <button class="step-dot" data-step="6" title="Garden Celebration" role="tab" aria-selected="false"
+        aria-label="Screen 6: Grand Finale">
+        <span class="dot-num">6</span>
+      </button>
+    </div>
+
+    <!-- Sound & Atmosphere Toggle -->
+    <div class="top-actions">
+      <button id="musicToggleBtn" class="pill-btn music-btn" aria-label="Toggle Dreamy Garden Music">
+        <span class="music-icon" id="musicIcon">🎵</span>
+        <span class="music-label">Garden Melodies <span class="music-status">Off</span></span>
+        <div class="sound-wave" id="soundWave" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Multi-Screen Presentation Container -->
+  <main class="presentation-wrapper" id="presentationContainer">
+
+    <!-- ================= SCREEN 1: WELCOME SCREEN (ENCHANTED GARDEN GATE) ================= -->
+    <section class="screen-panel active" id="screen-1" data-screen-index="1">
+      <div class="screen-content welcome-layout">
+        <div class="badge-pill garden-badge">
+          <span class="badge-star">🌿</span>
+          <span>Welcome to the Enchanted Fairy Garden</span>
+          <span class="badge-star">🌸</span>
+        </div>
+
+        <h1 class="main-title">
+          Happy Birthday, <br>
+          <span class="glow-text gradient-title">Bhavana! 🌸✨</span>
+        </h1>
+
+        <p class="welcome-subtitle">
+          Beyond this enchanted floral gate lies a hidden fairy sanctuary blooming with warmth, sweet memories, and sparkling birthday wonders created just for you.
+        </p>
+
+        <!-- Enchanted Floral Garden Gate Arch Motif -->
+        <div class="garden-gate-stage">
+          <div class="gate-arch">
+            <div class="vine-branch vine-left"></div>
+            <div class="vine-branch vine-right"></div>
+            <div class="blooming-roses">
+              <span class="gate-flower f1">🌸</span>
+              <span class="gate-flower f2">🌺</span>
+              <span class="gate-flower f3">🌷</span>
+              <span class="gate-flower f4">🌼</span>
+              <span class="gate-flower f5">🌸</span>
+            </div>
+            
+            <!-- Interactive Garden Gift Box / Blooming Heart Bud -->
+            <div class="interactive-box-container">
+              <div class="floating-gift garden-gift" id="introGiftBox" title="Tap the enchanted gift for fairy sparkles!">
+                <div class="gift-lid floral-lid">
+                  <div class="gift-ribbon-bow floral-bow">🌸</div>
+                </div>
+                <div class="gift-box-body floral-box">
+                  <div class="ribbon-vertical vine-ribbon"></div>
+                  <div class="ribbon-horizontal vine-ribbon-h"></div>
+                  <div class="gift-sparkles-tag">✨ Tap for Fairy Magic</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hanging Fairy Lanterns -->
+            <div class="fairy-lantern lantern-left">🏮</div>
+            <div class="fairy-lantern lantern-right">🏮</div>
+          </div>
+        </div>
+
+        <div class="cta-action-area">
+          <button class="btn btn-primary btn-glow garden-enter-btn" id="openSurpriseBtn">
+            <span class="btn-sparkle">🌸</span>
+            <span class="btn-text">Enter Fairy Garden</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <span class="sound-hint">🌿 Soft chimes & headphones recommended for full magic</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 2: BIRTHDAY CELEBRATION (FAIRY CAKE & FLOWERS) ================= -->
+    <section class="screen-panel" id="screen-2" data-screen-index="2">
+      <div class="screen-content cake-layout">
+        <div class="badge-pill garden-badge">
+          <span>🎂 Garden Birthday Screen 2 of 6</span>
+        </div>
+
+        <h2 class="section-title">
+          Make a Secret Wish, <span class="glow-text">Bhavana!</span> 🕯️🌸
+        </h2>
+        <p class="section-subtitle">
+          Surrounded by blooming roses and glowing fairy lights, make a wish from your heart and tap the candles to blow them out!
+        </p>
+
+        <!-- Fairy Garden Birthday Cake Stage -->
+        <div class="cake-stage garden-cake-stage">
+          <div class="cake-glow-halo floral-halo"></div>
+          
+          <!-- Surrounding Floral Garland & Leaves -->
+          <div class="cake-surrounding-foliage">
+            <span class="leaf leaf-1">🌿</span>
+            <span class="flower-dec fd-1">🌸</span>
+            <span class="flower-dec fd-2">🌷</span>
+            <span class="leaf leaf-2">🌱</span>
+            <span class="flower-dec fd-3">🌺</span>
+            <span class="leaf leaf-3">🍃</span>
+          </div>
+
+          <div class="cake-container" id="cakeContainer">
+            <!-- Candles Row with Floral Wraps -->
+            <div class="candles-wrapper">
+              <div class="candle candle-1" data-candle="1">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+                <div class="candle-stick garden-candle"></div>
+              </div>
+              <div class="candle candle-2" data-candle="2">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+                <div class="candle-stick garden-candle"></div>
+              </div>
+              <div class="candle candle-3" data-candle="3">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+                <div class="candle-stick garden-candle"></div>
+              </div>
+            </div>
+
+            <!-- Cake Tier 1 (Top: Soft Pastel Cream & Strawberries) -->
+            <div class="cake-tier tier-top fairy-tier-top">
+              <div class="frosting-drips garden-frosting">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="tier-toppings">
+                <span class="berry b-left">🍓</span>
+                <span class="cherry c-mid">🌸</span>
+                <span class="berry b-right">🍓</span>
+              </div>
+            </div>
+
+            <!-- Cake Tier 2 (Middle: Mint & Lavender Ombre) -->
+            <div class="cake-tier tier-mid fairy-tier-mid">
+              <div class="tier-decor">
+                <span class="ribbon-line vine-line"></span>
+                <span class="cake-tag-text">Bhavana 🌸</span>
+              </div>
+              <div class="frosting-drips garden-frosting">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Cake Tier 3 (Base: Rose Pink & Floral Pearls) -->
+            <div class="cake-tier tier-base fairy-tier-base">
+              <div class="pearls-row floral-pearls">
+                <i>🌸</i><i>✨</i><i>🌸</i><i>✨</i><i>🌸</i><i>✨</i><i>🌸</i><i>✨</i><i>🌸</i>
+              </div>
+            </div>
+
+            <!-- Cake Plate (Moss & Marble Stone Pedestal) -->
+            <div class="cake-plate garden-cake-plate"></div>
+          </div>
+        </div>
+
+        <!-- Wish Feedback Card with Botanical Border -->
+        <div class="wish-reveal-box garden-reveal-box" id="wishRevealBox">
+          <div class="wish-text-content">
+            <span class="wish-icon">🌸✨</span>
+            <h3>Candles Blown Out! Your Wish Took Flight! 🦋</h3>
+            <p id="wishMessageText">
+              "May every single wish you made today blossom into your sweetest reality this year. You deserve all the blossoms and stars in the universe, Bhavana!"
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Candle Controls -->
+        <div class="cake-controls">
+          <button class="btn btn-secondary garden-secondary-btn" id="blowCandlesBtn">
+            <span>💨 Blow Out All Candles</span>
+          </button>
+          <button class="btn btn-outline garden-outline-btn" id="relightCandlesBtn" style="display: none;">
+            <span>✨ Relight Candles</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 3: SPECIAL FRIENDSHIP LETTER (FLORAL ENVELOPE) ================= -->
+    <section class="screen-panel" id="screen-3" data-screen-index="3">
+      <div class="screen-content letter-layout">
+        <div class="badge-pill garden-badge">
+          <span>💌 Garden Letter Screen 3 of 6</span>
+        </div>
+
+        <h2 class="section-title">
+          A Letter From The Heart <span class="glow-text">For You</span> 🌸
+        </h2>
+        <p class="section-subtitle">
+          Wrapped with botanical vines and sealed with a blooming rose. Tap the wax seal to unfurl the friendship letter.
+        </p>
+
+        <!-- Interactive Floral Wax Sealed Envelope & Letter -->
+        <div class="letter-interaction-area">
+          <div class="envelope-wrapper" id="envelopeWrapper">
+            <!-- Envelope Front / Sealed State with Pressed Flowers -->
+            <div class="envelope floral-envelope" id="envelopeElement">
+              <div class="envelope-floral-vines">
+                <span class="env-vine v-top-left">🌿</span>
+                <span class="env-vine v-top-right">🌸</span>
+                <span class="env-vine v-bot-left">🌷</span>
+                <span class="env-vine v-bot-right">🌿</span>
+              </div>
+              <div class="envelope-flap floral-flap" id="envelopeFlap"></div>
+              <div class="envelope-pocket floral-pocket"></div>
+              <div class="wax-seal floral-seal" id="waxSeal" title="Click to break seal & open letter">
+                <span class="seal-icon">🌸</span>
+                <span class="seal-label">For Bhavana</span>
+              </div>
+              <div class="envelope-instruction garden-instruction">
+                <span>✉️ Click floral seal to open</span>
+              </div>
+            </div>
+
+            <!-- Unfolded Letter Parchment with Botanical Borders -->
+            <div class="unfolded-letter glass-card floral-parchment" id="unfoldedLetter">
+              <div class="letter-floral-corners">
+                <span class="corner-flower c-tl">🌸</span>
+                <span class="corner-flower c-tr">🌿</span>
+              </div>
+
+              <div class="letter-header">
+                <span class="letter-date">Today & Always 🌸 In Our Secret Garden</span>
+                <div class="letter-stamp floral-stamp">
+                  <span>🌸 Besties Forever</span>
+                </div>
+              </div>
+
+              <div class="letter-body">
+                <p class="letter-greeting">Dearest Bhavana,</p>
+
+                <p>
+                  Happy Birthday to the one person who brings an instant rush of joy, warmth, and chaotic laughter wherever she goes!
+                </p>
+                <p>
+                  Having you in my life is one of the greatest blessings I will never stop being thankful for. You have this rare, golden way of making anyone feel heard, valued, and safe. Whenever life gets overwhelming, one chat with you makes everything feel gentle and manageable again.
+                </p>
+                <p>
+                  From our silly, crying-with-laughter moments to the quiet late-night talks where we unpack our deepest thoughts, every single memory with you is etched like pure gold in my heart. You inspire me with your resilience, your kindness, and how effortlessly radiant you are just by being your authentic self.
+                </p>
+                <p>
+                  I hope this new chapter of your life treats you with the same infinite sweetness, care, and excitement that you pour into everyone around you. Chase those big dreams, eat all the cake, dance like nobody’s watching, and remember that no matter how far we wander, I’m always cheering the loudest for you!
+                </p>
+
+                <p class="letter-signoff">
+                  With all the love in the universe, <br>
+                  <span class="handwritten-signature">Your Best Friend Forever & Always 🌸✨</span>
+                </p>
+              </div>
+
+              <div class="letter-footer-actions">
+                <button class="btn btn-outline-sm" id="toggleLetterFoldBtn">
+                  <span>Fold back into envelope ✉️</span>
+                </button>
+                <button class="btn btn-secondary-sm" id="sendLetterHeartBtn">
+                  <span>Send a Garden Hug 🌸</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 4: MEMORIES GALLERY (GARDEN SCRAPBOOK) ================= -->
+    <section class="screen-panel" id="screen-4" data-screen-index="4">
+      <div class="screen-content gallery-layout">
+        <div class="badge-pill garden-badge">
+          <span>📸 Garden Scrapbook Screen 4 of 6</span>
+        </div>
+
+        <h2 class="section-title">
+          Treasured Memories in the <span class="glow-text">Fairy Scrapbook</span> 🌿✨
+        </h2>
+        <p class="section-subtitle">
+          Pressed botanical flowers, vintage scrapbook tapes, and captured smiles. Tap any Polaroid to flip it for secret diary notes!
+        </p>
+
+        <!-- Gallery Controls -->
+        <div class="gallery-toolbar">
+          <label class="custom-file-upload btn btn-outline-sm garden-upload-btn" title="Upload custom photos for Bhavana">
+            <input type="file" id="photoUploadInput" accept="image/*" multiple>
+            <span>📷 Add Your Real Photos to Scrapbook</span>
+          </label>
+          <span class="gallery-hint">🌿 Tap cards to flip & discover secret garden notes!</span>
+        </div>
+
+        <!-- Garden Scrapbook Polaroid Grid -->
+        <div class="polaroid-grid scrapbook-grid" id="polaroidGrid">
+
+          <!-- Polaroid 1 -->
+          <div class="polaroid-card-wrapper tilt-left" data-index="1">
+            <div class="polaroid-card scrapbook-card">
+              <div class="washi-tape tape-mint"></div>
+              <div class="pressed-flower-pin">🌸</div>
+              <div class="card-inner">
+                <div class="card-front">
+                  <div class="polaroid-image-frame">
+                    <img
+                      src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80"
+                      alt="Friendship celebration" class="polaroid-img"
+                      onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80'">
+                    <span class="expand-indicator">🔍</span>
+                  </div>
+                  <div class="polaroid-caption">
+                    <p class="caption-text">Unstoppable Partners in Crime 🌸</p>
+                    <span class="caption-date">Day One Blooms</span>
+                  </div>
+                </div>
+                <div class="card-back scrapbook-back">
+                  <div class="back-note">
+                    <h4>Remember this? 🌸</h4>
+                    <p>"The day we laughed until our ribs hurt over something that wasn't even that funny to anyone else. Pure bliss."</p>
+                    <span class="back-tag">#GardenMemories</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid 2 -->
+          <div class="polaroid-card-wrapper tilt-right" data-index="2">
+            <div class="polaroid-card scrapbook-card">
+              <div class="washi-tape tape-rose"></div>
+              <div class="pressed-flower-pin">🌷</div>
+              <div class="card-inner">
+                <div class="card-front">
+                  <div class="polaroid-image-frame">
+                    <img
+                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+                      alt="Radiant Bhavana Smile" class="polaroid-img"
+                      onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80'">
+                    <span class="expand-indicator">🔍</span>
+                  </div>
+                  <div class="polaroid-caption">
+                    <p class="caption-text">That Radiant Billion-Watt Smile ☀️</p>
+                    <span class="caption-date">Golden Garden Glow</span>
+                  </div>
+                </div>
+                <div class="card-back scrapbook-back">
+                  <div class="back-note">
+                    <h4>Pure Sunshine ✨</h4>
+                    <p>"Your smile lights up the room faster than anything else. Never let anything dim that glow!"</p>
+                    <span class="back-tag">#QueenBhavana</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid 3 -->
+          <div class="polaroid-card-wrapper tilt-left-subtle" data-index="3">
+            <div class="polaroid-card scrapbook-card">
+              <div class="washi-tape tape-cream"></div>
+              <div class="pressed-flower-pin">🌿</div>
+              <div class="card-inner">
+                <div class="card-front">
+                  <div class="polaroid-image-frame">
+                    <img
+                      src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80"
+                      alt="Late night talks" class="polaroid-img"
+                      onerror="this.src='https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=80'">
+                    <span class="expand-indicator">🔍</span>
+                  </div>
+                  <div class="polaroid-caption">
+                    <p class="caption-text">Late Night Talks & Big Dreams 🌌</p>
+                    <span class="caption-date">Firefly Conversations</span>
+                  </div>
+                </div>
+                <div class="card-back scrapbook-back">
+                  <div class="back-note">
+                    <h4>Soul Conversations 🌙</h4>
+                    <p>"Talking to you about our hopes, fears, and wildest goals makes me feel so lucky to have you."</p>
+                    <span class="back-tag">#DeepConnections</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid 4 -->
+          <div class="polaroid-card-wrapper tilt-right-subtle" data-index="4">
+            <div class="polaroid-card scrapbook-card">
+              <div class="washi-tape tape-lavender"></div>
+              <div class="pressed-flower-pin">🌺</div>
+              <div class="card-inner">
+                <div class="card-front">
+                  <div class="polaroid-image-frame">
+                    <img
+                      src="https://images.unsplash.com/photo-1506869640319-fe1a24fd76dc?auto=format&fit=crop&w=800&q=80"
+                      alt="Sweet hugs and support" class="polaroid-img"
+                      onerror="this.src='https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80'">
+                    <span class="expand-indicator">🔍</span>
+                  </div>
+                  <div class="polaroid-caption">
+                    <p class="caption-text">Always Having My Back 🌸</p>
+                    <span class="caption-date">Unconditional Support</span>
+                  </div>
+                </div>
+                <div class="card-back scrapbook-back">
+                  <div class="back-note">
+                    <h4>My Safe Haven 🌿</h4>
+                    <p>"Through thick and thin, stormy days or triumphs, you’ve been my steady rock."</p>
+                    <span class="back-tag">#SoulSister</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid 5 -->
+          <div class="polaroid-card-wrapper tilt-left" data-index="5">
+            <div class="polaroid-card scrapbook-card">
+              <div class="washi-tape tape-mint"></div>
+              <div class="pressed-flower-pin">🌼</div>
+              <div class="card-inner">
+                <div class="card-front">
+                  <div class="polaroid-image-frame">
+                    <img
+                      src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80"
+                      alt="Celebration vibes" class="polaroid-img"
+                      onerror="this.src='https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80'">
+                    <span class="expand-indicator">🔍</span>
+                  </div>
+                  <div class="polaroid-caption">
+                    <p class="caption-text">Celebrating Every Little Win 🥂</p>
+                    <span class="caption-date">Garden Party Mode</span>
+                  </div>
+                </div>
+                <div class="card-back scrapbook-back">
+                  <div class="back-note">
+                    <h4>Life of the Party 🎉</h4>
+                    <p>"Nobody hypes me up like you do, Bhavana! Here is to hundreds more celebrations together."</p>
+                    <span class="back-tag">#HypemanForLife</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid 6 -->
+          <div class="polaroid-card-wrapper tilt-right" data-index="6">
+            <div class="polaroid-card scrapbook-card">
+              <div class="washi-tape tape-rose"></div>
+              <div class="pressed-flower-pin">🦋</div>
+              <div class="card-inner">
+                <div class="card-front">
+                  <div class="polaroid-image-frame">
+                    <img
+                      src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80"
+                      alt="Dreamy butterflies and lavender" class="polaroid-img"
+                      onerror="this.src='https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80'">
+                    <span class="expand-indicator">🔍</span>
+                  </div>
+                  <div class="polaroid-caption">
+                    <p class="caption-text">Forever & Always, Bestie 🦋</p>
+                    <span class="caption-date">Evergreen Friendship</span>
+                  </div>
+                </div>
+                <div class="card-back scrapbook-back">
+                  <div class="back-note">
+                    <h4>To Eternity 🌸</h4>
+                    <p>"No matter where life takes us, remember you have a friend for life right here in our secret garden."</p>
+                    <span class="back-tag">#ForeverBhavana</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 5: REASONS WHY SHE IS SPECIAL (FLORAL CARDS & HEARTS) ================= -->
+    <section class="screen-panel" id="screen-5" data-screen-index="5">
+      <div class="screen-content reasons-layout">
+        <div class="badge-pill garden-badge">
+          <span>🌸 Garden Reasons Screen 5 of 6</span>
+        </div>
+
+        <h2 class="section-title">
+          Why You Are <span class="glow-text">One In 8 Billion</span> 🌿💫
+        </h2>
+        <p class="section-subtitle">
+          Tap each glowing floral card to watch it bloom and unlock all the reasons that make you truly irreplaceable!
+        </p>
+
+        <!-- Garden Progress Tracker with Vine Fill -->
+        <div class="reasons-tracker-box garden-tracker-box">
+          <div class="tracker-header">
+            <span class="tracker-label">🌸 Garden Blooms Discovered:</span>
+            <span class="tracker-count" id="reasonsCount">0 / 6 Unlocked</span>
+          </div>
+          <div class="tracker-bar-bg garden-bar-bg">
+            <div class="tracker-bar-fill garden-bar-fill" id="reasonsProgressBar"></div>
+          </div>
+        </div>
+
+        <!-- 6 Interactive Glowing Floral Cards with Animated Hearts -->
+        <div class="reasons-grid garden-reasons-grid">
+
+          <!-- Reason 1 -->
+          <div class="reason-card glass-card floral-reason-card" data-reason-id="1">
+            <div class="card-botanical-accent">🌸</div>
+            <div class="reason-icon-wrapper">
+              <span class="reason-icon floral-icon">✨</span>
+              <span class="status-badge garden-badge-status">Locked 🔒</span>
+            </div>
+            <h3 class="reason-title">1. Your Radiant Positivity</h3>
+            <p class="reason-preview">Tap to blossom...</p>
+            <div class="reason-details">
+              <p>
+                You have this undeniable spark that can turn the greyest, gloomiest day into pure comfort. Your energy
+                is contagious and heals everyone around you without you even realizing it!
+              </p>
+            </div>
+            <div class="card-heart-pulse">💖</div>
+          </div>
+
+          <!-- Reason 2 -->
+          <div class="reason-card glass-card floral-reason-card" data-reason-id="2">
+            <div class="card-botanical-accent">🌷</div>
+            <div class="reason-icon-wrapper">
+              <span class="reason-icon floral-icon">💎</span>
+              <span class="status-badge garden-badge-status">Locked 🔒</span>
+            </div>
+            <h3 class="reason-title">2. Fierce & Unshakable Loyalty</h3>
+            <p class="reason-preview">Tap to blossom...</p>
+            <div class="reason-details">
+              <p>
+                A true 3:00 AM friend. You stand by the people you care about with unwavering defense and genuine love.
+                Having your back in a storm is the greatest reassurance.
+              </p>
+            </div>
+            <div class="card-heart-pulse">💖</div>
+          </div>
+
+          <!-- Reason 3 -->
+          <div class="reason-card glass-card floral-reason-card" data-reason-id="3">
+            <div class="card-botanical-accent">🌼</div>
+            <div class="reason-icon-wrapper">
+              <span class="reason-icon floral-icon">😂</span>
+              <span class="status-badge garden-badge-status">Locked 🔒</span>
+            </div>
+            <h3 class="reason-title">3. The Most Infectious Laugh</h3>
+            <p class="reason-preview">Tap to blossom...</p>
+            <div class="reason-details">
+              <p>
+                Your laugh is music to everyone's ears! When you start giggling, it's physically impossible not to
+                smile. Our inside jokes are absolute national treasures.
+              </p>
+            </div>
+            <div class="card-heart-pulse">💖</div>
+          </div>
+
+          <!-- Reason 4 -->
+          <div class="reason-card glass-card floral-reason-card" data-reason-id="4">
+            <div class="card-botanical-accent">🌿</div>
+            <div class="reason-icon-wrapper">
+              <span class="reason-icon floral-icon">🌙</span>
+              <span class="status-badge garden-badge-status">Locked 🔒</span>
+            </div>
+            <h3 class="reason-title">4. Empathetic & Deep Listener</h3>
+            <p class="reason-preview">Tap to blossom...</p>
+            <div class="reason-details">
+              <p>
+                You never just hear words; you listen with your whole heart. You notice when someone is quiet, you
+                remember little details, and you always offer thoughtful advice.
+              </p>
+            </div>
+            <div class="card-heart-pulse">💖</div>
+          </div>
+
+          <!-- Reason 5 -->
+          <div class="reason-card glass-card floral-reason-card" data-reason-id="5">
+            <div class="card-botanical-accent">🦋</div>
+            <div class="reason-icon-wrapper">
+              <span class="reason-icon floral-icon">🌸</span>
+              <span class="status-badge garden-badge-status">Locked 🔒</span>
+            </div>
+            <h3 class="reason-title">5. Resilience & Grace</h3>
+            <p class="reason-preview">Tap to blossom...</p>
+            <div class="reason-details">
+              <p>
+                No matter what obstacles come your way, you handle them with strength, intelligence, and poise. You
+                inspire me daily to face life with the same courage.
+              </p>
+            </div>
+            <div class="card-heart-pulse">💖</div>
+          </div>
+
+          <!-- Reason 6 -->
+          <div class="reason-card glass-card floral-reason-card" data-reason-id="6">
+            <div class="card-botanical-accent">🌺</div>
+            <div class="reason-icon-wrapper">
+              <span class="reason-icon floral-icon">👑</span>
+              <span class="status-badge garden-badge-status">Locked 🔒</span>
+            </div>
+            <h3 class="reason-title">6. Simply Being Bhavana</h3>
+            <p class="reason-preview">Tap to blossom...</p>
+            <div class="reason-details">
+              <p>
+                There is only one Bhavana in this entire universe, and she is magnificent. Never change who you are,
+                because you are effortlessly wonderful.
+              </p>
+            </div>
+            <div class="card-heart-pulse">💖</div>
+          </div>
+
+        </div>
+
+        <!-- Completion Achievement Banner -->
+        <div class="achievement-banner glass-card garden-achievement-banner" id="allReasonsUnlockedBanner">
+          <div class="achievement-icon">🌸🏆✨</div>
+          <div class="achievement-info">
+            <h3>All Garden Reasons Unlocked! You Are A True Rare Blossom!</h3>
+            <p>Bhavana, you are a masterpiece of kindness, wit, and beauty. The garden shines forever with you!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 6: FINAL CELEBRATION (FAIRY LIGHTS, PETALS & SPARKS) ================= -->
+    <section class="screen-panel" id="screen-6" data-screen-index="6">
+      <div class="screen-content finale-layout">
+        <div class="badge-pill garden-badge">
+          <span>🌸 Grand Fairy Garden Finale</span>
+        </div>
+
+        <h2 class="section-title main-finale-title">
+          Happiest Birthday Ever, <br>
+          <span class="glow-text gradient-title">Bhavana! 🌸✨</span>
+        </h2>
+
+        <p class="section-subtitle">
+          May the year ahead be an eternal spring overflowing with laughter, dream blossoms, gentle blessings, and infinite sunshine!
+        </p>
+
+        <!-- Grand Garden Finale Card -->
+        <div class="grand-card glass-card garden-grand-card">
+          <!-- Floral Garland Wreath & Crown -->
+          <div class="floating-crown floral-crown">👑🌸</div>
+          <div class="grand-card-content">
+            <h3 class="grand-heading">May Your Life Forever Bloom in Splendor! 🥂🌿</h3>
+            <p class="grand-message">
+              "Keep shining, keep laughing, and keep dreaming the grandest dreams. The universe has such breathtaking
+              things in store for you, Bhavana. Thank you for being you, and thank you for being the sweetest, most magical friend!"
+            </p>
+
+            <!-- Dynamic Garden Fortune / Birthday Blessing Generator -->
+            <div class="fortune-widget garden-fortune-widget" id="fortuneWidget">
+              <div class="fortune-box">
+                <span class="fortune-label">🌸 Bhavana's Garden Blessing for Today:</span>
+                <p class="fortune-text" id="fortuneText">
+                  "Click the button below to draw an inspired fairy garden blessing!"
+                </p>
+              </div>
+              <button class="btn btn-outline-sm garden-draw-btn" id="drawFortuneBtn">
+                <span>🔮 Draw A Garden Blessing</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Celebration Actions -->
+        <div class="finale-actions">
+          <button class="btn btn-primary btn-glow garden-celebrate-btn" id="fireConfettiBtn">
+            <span>🌸 Shower With Flower Petals & Fairy Dust!</span>
+          </button>
+          <button class="btn btn-secondary garden-hugs-btn" id="sendInfiniteHeartsBtn">
+            <span>💖 Send 100 Garden Hugs & Petals</span>
+          </button>
+          <button class="btn btn-outline garden-replay-btn" id="replayJourneyBtn">
+            <span>🔄 Replay Garden Journey</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Persistent Bottom Navigation Bar -->
+  <footer class="bottom-nav-bar garden-nav-bar">
+    <button class="nav-btn prev-btn garden-prev-btn" id="prevBtn" disabled aria-label="Go to previous screen">
+      <span class="nav-arrow">←</span>
+      <span class="nav-btn-text">Previous</span>
+    </button>
+
+    <div class="screen-indicator">
+      <span class="screen-counter-text" id="screenCounterText">Screen 1 of 6</span>
+      <span class="screen-name-text" id="screenNameText">Garden Gate</span>
+    </div>
+
+    <button class="nav-btn next-btn garden-next-btn" id="nextBtn" aria-label="Go to next screen">
+      <span class="nav-btn-text">Next Surprise</span>
+      <span class="nav-arrow">→</span>
+    </button>
+  </footer>
+
+  <!-- Lightbox Modal for Photo Zooming -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true" role="dialog">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close zoom modal">✕</button>
+      <div class="lightbox-polaroid scrapbook-polaroid">
+        <div class="washi-tape tape-mint"></div>
+        <img src="" alt="Enlarged photo of Bhavana" id="lightboxImg" class="lightbox-img">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

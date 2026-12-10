@@ -1,0 +1,2157 @@
+/* ==========================================================================
+   ENCHANTED FAIRY GARDEN BIRTHDAY CELEBRATION FOR BHAVANA
+   Palette: Soft Pastel Pink, Lavender, Mint Green, Cream & Twilight Emerald
+   ========================================================================== */
+
+/* --- ROOT VARIABLES & COLOR PALETTE --- */
+:root {
+  /* Garden Base Backgrounds */
+  --bg-garden-night: #0b1513;
+  --bg-garden-deep: #11221b;
+  --bg-garden-card: rgba(22, 38, 32, 0.68);
+  --bg-garden-card-hover: rgba(30, 52, 44, 0.82);
+  
+  /* Pastel Garden Tones */
+  --pastel-pink: #fbcfe8;
+  --rose-pink: #f472b6;
+  --deep-rose: #db2777;
+  
+  --pastel-lavender: #e9d5ff;
+  --soft-lavender: #d8b4fe;
+  --vivid-lavender: #c084fc;
+  --twilight-violet: #8b5cf6;
+
+  --mint-light: #d1fae5;
+  --mint-green: #a7f3d0;
+  --mint-glow: #6ee7b7;
+  --forest-mint: #10b981;
+
+  --cream-soft: #fffbeb;
+  --cream-warm: #fef3c7;
+  --champagne-gold: #fbbf24;
+
+  /* Glassmorphism & Accents */
+  --garden-glass-border: rgba(167, 243, 208, 0.25);
+  --garden-glass-border-pink: rgba(251, 207, 232, 0.3);
+  --garden-glass-shadow: 0 16px 45px rgba(6, 18, 14, 0.55), 0 0 25px rgba(110, 231, 183, 0.12);
+
+  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-cursive: 'Dancing Script', cursive;
+  --font-display: 'Playfair Display', Georgia, serif;
+
+  --trans-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --trans-fast: all 0.22s ease;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-full: 9999px;
+}
+
+/* --- RESET & GLOBAL STYLES --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-garden-night);
+  color: var(--cream-soft);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.fairy-garden-theme {
+  background: radial-gradient(circle at 50% 12%, #1b3528 0%, #182035 45%, #0b111a 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- CANVAS LAYERS --- */
+#starsCanvas, #confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+#starsCanvas {
+  z-index: 1;
+}
+
+#confettiCanvas {
+  z-index: 999;
+}
+
+/* --- HANGING GLOWING FAIRY LIGHTS GARLAND --- */
+.fairy-lights-garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  z-index: 105;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 10px;
+}
+
+.fairy-wire {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  border-bottom: 1.5px dashed rgba(167, 243, 208, 0.45);
+  border-radius: 50% / 10px;
+}
+
+.fairy-light {
+  width: 12px;
+  height: 16px;
+  border-radius: 50% 50% 35% 35%;
+  position: relative;
+  margin-top: 4px;
+  animation: fairyLightTwinkle 2.4s infinite alternate ease-in-out;
+}
+
+.fairy-light::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 3px;
+  width: 6px;
+  height: 3px;
+  background: #2e4a3c;
+  border-radius: 2px;
+}
+
+.bulb-pink {
+  background: radial-gradient(circle, #fbcfe8, #f472b6);
+  box-shadow: 0 0 14px #f472b6, 0 0 24px rgba(244, 114, 182, 0.6);
+  animation-delay: 0s;
+}
+
+.bulb-mint {
+  background: radial-gradient(circle, #d1fae5, #6ee7b7);
+  box-shadow: 0 0 14px #6ee7b7, 0 0 24px rgba(110, 231, 183, 0.6);
+  animation-delay: -0.8s;
+}
+
+.bulb-gold {
+  background: radial-gradient(circle, #fffbeb, #fbbf24);
+  box-shadow: 0 0 14px #fbbf24, 0 0 24px rgba(251, 191, 36, 0.6);
+  animation-delay: -1.6s;
+}
+
+.bulb-lavender {
+  background: radial-gradient(circle, #f3e8ff, #c084fc);
+  box-shadow: 0 0 14px #c084fc, 0 0 24px rgba(192, 132, 252, 0.6);
+  animation-delay: -0.4s;
+}
+
+.bulb-cream {
+  background: radial-gradient(circle, #ffffff, #fef3c7);
+  box-shadow: 0 0 12px #fef3c7, 0 0 20px rgba(254, 243, 199, 0.6);
+  animation-delay: -1.2s;
+}
+
+@keyframes fairyLightTwinkle {
+  0% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0.7; transform: scale(1); }
+}
+
+/* --- AMBIENT GLOW ORBS --- */
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.55;
+  animation: pulseGlow 10s infinite alternate ease-in-out;
+}
+
+.glow-1 {
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(110, 231, 183, 0.35), transparent 70%);
+  top: -80px;
+  left: -80px;
+}
+
+.glow-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.32), transparent 70%);
+  bottom: -120px;
+  right: -80px;
+  animation-delay: -4s;
+}
+
+.glow-3 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.3), transparent 70%);
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -7s;
+}
+
+.glow-4 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(254, 243, 199, 0.25), transparent 70%);
+  bottom: 20%;
+  left: 10%;
+  animation-delay: -2s;
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(0.9) translate(0, 0); opacity: 0.45; }
+  100% { transform: scale(1.15) translate(25px, -25px); opacity: 0.65; }
+}
+
+/* --- AMBIENT FLOATING BUTTERFLIES WITH FLORAL WINGS --- */
+.butterflies-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.butterfly {
+  position: absolute;
+  width: 36px;
+  height: 26px;
+  perspective: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.butterfly .wing {
+  width: 18px;
+  height: 24px;
+  background: linear-gradient(135deg, rgba(251, 207, 232, 0.95), rgba(167, 243, 208, 0.85), rgba(216, 180, 254, 0.85));
+  border-radius: 50% 50% 20% 50%;
+  box-shadow: 0 0 14px rgba(244, 114, 182, 0.55), 0 0 8px rgba(110, 231, 183, 0.45);
+  transform-origin: right center;
+  animation: flapWing 0.4s infinite alternate ease-in-out;
+}
+
+.butterfly .wing.right {
+  transform-origin: left center;
+  border-radius: 50% 50% 50% 20%;
+  animation-name: flapWingRight;
+}
+
+@keyframes flapWing {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(70deg); }
+}
+
+@keyframes flapWingRight {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(-70deg); }
+}
+
+.butterfly.b1 {
+  top: 18%;
+  left: 8%;
+  animation: flyPattern1 22s infinite ease-in-out;
+}
+
+.butterfly.b2 {
+  top: 55%;
+  left: 86%;
+  transform: scale(0.85);
+  animation: flyPattern2 26s infinite ease-in-out;
+}
+
+.butterfly.b3 {
+  top: 78%;
+  left: 14%;
+  transform: scale(0.72);
+  animation: flyPattern3 28s infinite ease-in-out;
+}
+
+.butterfly.b4 {
+  top: 28%;
+  left: 76%;
+  transform: scale(0.9);
+  animation: flyPattern1 24s infinite ease-in-out reverse;
+}
+
+.butterfly.b5 {
+  top: 42%;
+  left: 22%;
+  transform: scale(0.8);
+  animation: flyPattern2 30s infinite ease-in-out;
+}
+
+@keyframes flyPattern1 {
+  0% { transform: translate(0, 0) rotate(15deg); }
+  25% { transform: translate(65px, -45px) rotate(-10deg); }
+  50% { transform: translate(130px, 35px) rotate(20deg); }
+  75% { transform: translate(45px, 85px) rotate(-15deg); }
+  100% { transform: translate(0, 0) rotate(15deg); }
+}
+
+@keyframes flyPattern2 {
+  0% { transform: translate(0, 0) rotate(-10deg); }
+  30% { transform: translate(-85px, -65px) rotate(15deg); }
+  60% { transform: translate(-145px, 25px) rotate(-20deg); }
+  100% { transform: translate(0, 0) rotate(-10deg); }
+}
+
+@keyframes flyPattern3 {
+  0% { transform: translate(0, 0) rotate(5deg); }
+  40% { transform: translate(85px, -75px) rotate(-25deg); }
+  80% { transform: translate(145px, -35px) rotate(15deg); }
+  100% { transform: translate(0, 0) rotate(5deg); }
+}
+
+/* --- TOP HEADER NAVIGATION --- */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 68px;
+  background: rgba(14, 28, 23, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--garden-glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  z-index: 100;
+  transition: var(--trans-smooth);
+}
+
+.logo-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+}
+
+.logo-text {
+  background: linear-gradient(135deg, #fffbeb, #fbcfe8 50%, #a7f3d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+.sparkle-icon {
+  font-size: 1.25rem;
+  animation: spinSparkle 6s infinite linear;
+}
+
+@keyframes spinSparkle {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.15) rotate(180deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+/* Stepper Navigation Dots */
+.stepper-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--garden-glass-border);
+  color: var(--mint-light);
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--trans-smooth);
+  position: relative;
+}
+
+.step-dot:hover {
+  background: rgba(110, 231, 183, 0.25);
+  border-color: var(--mint-glow);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.step-dot.active {
+  background: linear-gradient(135deg, #f472b6, #6ee7b7);
+  color: #0b1513;
+  border-color: #fff;
+  box-shadow: 0 0 18px rgba(110, 231, 183, 0.7);
+  transform: scale(1.12);
+  font-weight: 700;
+}
+
+.step-dot.completed {
+  background: rgba(110, 231, 183, 0.25);
+  border-color: var(--mint-green);
+  color: #fff;
+}
+
+/* Sound Toggle Pill Button */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--garden-glass-border);
+  color: var(--cream-soft);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--trans-smooth);
+  backdrop-filter: blur(10px);
+}
+
+.pill-btn:hover {
+  background: rgba(244, 114, 182, 0.25);
+  border-color: var(--rose-pink);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.pill-btn.active {
+  background: rgba(110, 231, 183, 0.28);
+  border-color: var(--mint-glow);
+  box-shadow: 0 0 16px rgba(110, 231, 183, 0.4);
+}
+
+.sound-wave {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.pill-btn.active .sound-wave {
+  display: flex;
+}
+
+.sound-wave span {
+  width: 3px;
+  height: 100%;
+  background: var(--mint-glow);
+  border-radius: 2px;
+  animation: soundBars 1s infinite ease-in-out;
+}
+
+.sound-wave span:nth-child(2) {
+  animation-delay: 0.2s;
+  background: var(--rose-pink);
+}
+
+.sound-wave span:nth-child(3) {
+  animation-delay: 0.4s;
+  background: var(--pastel-lavender);
+}
+
+@keyframes soundBars {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+
+/* --- MAIN PRESENTATION WRAPPER & SCREENS --- */
+.presentation-wrapper {
+  flex: 1;
+  position: relative;
+  z-index: 10;
+  margin-top: 68px;
+  margin-bottom: 78px;
+  min-height: calc(100vh - 146px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+}
+
+.screen-panel {
+  display: none;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.screen-panel.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Common Layout Elements */
+.screen-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.garden-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 20px;
+  border-radius: var(--radius-full);
+  background: rgba(110, 231, 183, 0.16);
+  border: 1px solid var(--garden-glass-border);
+  color: var(--mint-light);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 18px rgba(110, 231, 183, 0.15);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.section-subtitle {
+  font-size: clamp(0.96rem, 1.8vw, 1.14rem);
+  color: var(--cream-soft);
+  max-width: 640px;
+  line-height: 1.65;
+  margin-bottom: 32px;
+  opacity: 0.92;
+}
+
+.glow-text {
+  color: var(--rose-pink);
+  text-shadow: 0 0 20px rgba(244, 114, 182, 0.6), 0 0 35px rgba(167, 243, 208, 0.4);
+}
+
+.gradient-title {
+  background: linear-gradient(135deg, #ffffff 10%, #fbcfe8 45%, #a7f3d0 80%, #d8b4fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Glass Card Component with Botanical Polish */
+.glass-card {
+  background: var(--bg-garden-card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--garden-glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--garden-glass-shadow);
+  transition: var(--trans-smooth);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--trans-smooth);
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #f472b6 0%, #a7f3d0 50%, #c084fc 100%);
+  color: #0b1513;
+  box-shadow: 0 8px 25px rgba(244, 114, 182, 0.45);
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(110, 231, 183, 0.6);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: rgba(167, 243, 208, 0.2);
+  border: 1px solid var(--mint-glow);
+  color: var(--cream-soft);
+  box-shadow: 0 4px 18px rgba(110, 231, 183, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(167, 243, 208, 0.35);
+  border-color: #fff;
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--garden-glass-border);
+  color: var(--mint-light);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--rose-pink);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline-sm {
+  padding: 8px 18px;
+  font-size: 0.88rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--garden-glass-border);
+  color: var(--cream-soft);
+}
+
+.btn-outline-sm:hover {
+  background: rgba(110, 231, 183, 0.25);
+  border-color: var(--mint-glow);
+  color: #fff;
+}
+
+.btn-secondary-sm {
+  padding: 8px 18px;
+  font-size: 0.88rem;
+  border-radius: var(--radius-full);
+  background: rgba(244, 114, 182, 0.24);
+  border: 1px solid var(--rose-pink);
+  color: #fff;
+}
+
+.btn-secondary-sm:hover {
+  background: rgba(244, 114, 182, 0.42);
+}
+
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: rotate(25deg);
+  animation: shineBtn 4.5s infinite ease-in-out;
+}
+
+@keyframes shineBtn {
+  0% { transform: translateX(-150%) rotate(25deg); }
+  35%, 100% { transform: translateX(150%) rotate(25deg); }
+}
+
+/* ==========================================================================
+   SCREEN 1: ENCHANTED GARDEN GATE & BLOSSOMS
+   ========================================================================== */
+.welcome-layout .main-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6.2vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.welcome-subtitle {
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  color: var(--cream-soft);
+  max-width: 660px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+/* Enchanted Garden Gate Arch Stage */
+.garden-gate-stage {
+  position: relative;
+  width: 320px;
+  margin: 0 auto 36px;
+  display: flex;
+  justify-content: center;
+}
+
+.gate-arch {
+  position: relative;
+  width: 260px;
+  height: 200px;
+  border: 3px solid rgba(167, 243, 208, 0.35);
+  border-bottom: none;
+  border-radius: 130px 130px 0 0;
+  box-shadow: 0 0 35px rgba(110, 231, 183, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.blooming-roses {
+  position: absolute;
+  top: -16px;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.4rem;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+}
+
+.blooming-roses span {
+  animation: rosePulse 3s infinite alternate ease-in-out;
+}
+
+.blooming-roses .f2 { animation-delay: -0.6s; }
+.blooming-roses .f3 { animation-delay: -1.2s; }
+.blooming-roses .f4 { animation-delay: -1.8s; }
+.blooming-roses .f5 { animation-delay: -2.4s; }
+
+@keyframes rosePulse {
+  0% { transform: scale(0.92) rotate(-5deg); }
+  100% { transform: scale(1.1) rotate(5deg); }
+}
+
+.fairy-lantern {
+  position: absolute;
+  top: 30px;
+  font-size: 1.5rem;
+  animation: lanternSway 3.5s infinite alternate ease-in-out;
+}
+
+.lantern-left { left: -16px; }
+.lantern-right { right: -16px; animation-delay: -1.5s; }
+
+@keyframes lanternSway {
+  0% { transform: rotate(-8deg); }
+  100% { transform: rotate(8deg); }
+}
+
+/* Floating Garden Gift / Blooming Rose Bud */
+.interactive-box-container {
+  cursor: pointer;
+  z-index: 10;
+}
+
+.garden-gift {
+  width: 140px;
+  height: 140px;
+  position: relative;
+  margin: 0 auto;
+  animation: floatGift 3.5s infinite ease-in-out;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.garden-gift:hover {
+  transform: scale(1.08) translateY(-6px);
+}
+
+@keyframes floatGift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+
+.floral-lid {
+  position: absolute;
+  top: 0;
+  left: -6px;
+  width: 152px;
+  height: 38px;
+  background: linear-gradient(135deg, #fbcfe8, #f472b6);
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.floral-bow {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.8rem;
+  filter: drop-shadow(0 2px 8px rgba(244, 114, 182, 0.8));
+}
+
+.floral-box {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  width: 140px;
+  height: 108px;
+  background: linear-gradient(135deg, #1b3d2f, #12281e);
+  border: 1px solid var(--garden-glass-border);
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 16px 35px rgba(6, 18, 14, 0.7);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12px;
+  overflow: hidden;
+}
+
+.vine-ribbon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 100%;
+  background: linear-gradient(to right, #a7f3d0, #6ee7b7);
+  box-shadow: 0 0 12px rgba(110, 231, 183, 0.4);
+}
+
+.vine-ribbon-h {
+  position: absolute;
+  top: 45%;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  background: linear-gradient(to bottom, #a7f3d0, #6ee7b7);
+}
+
+.gift-sparkles-tag {
+  position: relative;
+  z-index: 3;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0b1513;
+  background: rgba(254, 243, 199, 0.92);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--garden-glass-border);
+  letter-spacing: 0.4px;
+}
+
+.cta-action-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.sound-hint {
+  font-size: 0.88rem;
+  color: var(--mint-light);
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   SCREEN 2: BIRTHDAY CAKE & FLOWER CELEBRATION
+   ========================================================================== */
+.garden-cake-stage {
+  position: relative;
+  width: 330px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin: 10px auto 30px;
+}
+
+.floral-halo {
+  position: absolute;
+  bottom: 20px;
+  width: 290px;
+  height: 190px;
+  background: radial-gradient(ellipse, rgba(110, 231, 183, 0.35), rgba(244, 114, 182, 0.25), transparent 70%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.cake-surrounding-foliage {
+  position: absolute;
+  bottom: 12px;
+  width: 320px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.5rem;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+}
+
+.cake-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+/* Candles Row */
+.candles-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  margin-bottom: -4px;
+  z-index: 10;
+}
+
+.candle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.candle:hover {
+  transform: scale(1.12);
+}
+
+.flame {
+  width: 14px;
+  height: 24px;
+  background: radial-gradient(ellipse at bottom, #fffbeb 15%, #fbbf24 60%, #f472b6 95%);
+  border-radius: 50% 50% 20% 20%;
+  box-shadow: 0 0 16px #fbbf24, 0 0 28px #f472b6;
+  animation: flameFlicker 1.2s infinite alternate ease-in-out;
+  transform-origin: center bottom;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.candle:nth-child(2) .flame { animation-delay: -0.4s; }
+.candle:nth-child(3) .flame { animation-delay: -0.8s; }
+
+@keyframes flameFlicker {
+  0% { transform: scale(1) rotate(-2deg); }
+  50% { transform: scale(1.08, 0.95) rotate(3deg); }
+  100% { transform: scale(0.96, 1.05) rotate(-1deg); }
+}
+
+.candle.blown-out .flame {
+  opacity: 0;
+  transform: scale(0.2) translateY(-10px);
+  pointer-events: none;
+}
+
+.smoke {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(251, 207, 232, 0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.candle.blown-out .smoke {
+  animation: smokeRising 1.8s forwards ease-out;
+}
+
+@keyframes smokeRising {
+  0% { opacity: 0.8; transform: translate(0, 0) scale(1); filter: blur(1px); }
+  50% { opacity: 0.5; transform: translate(-6px, -22px) scale(2.2); filter: blur(3px); }
+  100% { opacity: 0; transform: translate(12px, -45px) scale(3.5); filter: blur(6px); }
+}
+
+.garden-candle {
+  width: 10px;
+  height: 38px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fffbeb,
+    #fffbeb 5px,
+    #f472b6 5px,
+    #f472b6 10px
+  );
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Fairy Cake Tiers */
+.cake-tier {
+  position: relative;
+  border-radius: 14px 14px 4px 4px;
+  box-shadow: 0 8px 22px rgba(6, 18, 14, 0.45);
+}
+
+.fairy-tier-top {
+  width: 144px;
+  height: 52px;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 40%, #fbcfe8 100%);
+  z-index: 4;
+}
+
+.fairy-tier-mid {
+  width: 206px;
+  height: 62px;
+  background: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 40%, #6ee7b7 100%);
+  margin-top: -6px;
+  z-index: 3;
+}
+
+.fairy-tier-base {
+  width: 266px;
+  height: 70px;
+  background: linear-gradient(180deg, #fbcfe8 0%, #f472b6 40%, #db2777 100%);
+  margin-top: -6px;
+  z-index: 2;
+}
+
+.garden-frosting {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.garden-frosting span {
+  width: 16px;
+  height: 14px;
+  background: #ffffff;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tier-toppings {
+  position: absolute;
+  top: -14px;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.25rem;
+}
+
+.tier-decor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.cake-tag-text {
+  font-family: var(--font-cursive);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0b1513;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
+}
+
+.floral-pearls {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 14px;
+  font-size: 0.75rem;
+}
+
+.garden-cake-plate {
+  width: 308px;
+  height: 18px;
+  background: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 60%, #1b3d2f 100%);
+  border-radius: 14px;
+  margin-top: -3px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+/* Wish Reveal Box */
+.garden-reveal-box {
+  max-width: 590px;
+  margin: 15px auto 25px;
+  padding: 22px 30px;
+  background: rgba(18, 36, 30, 0.88);
+  border: 1px solid var(--mint-glow);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 35px rgba(110, 231, 183, 0.35);
+  display: none;
+  animation: fadeInPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInPop {
+  0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.garden-reveal-box h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--mint-light);
+  margin-bottom: 8px;
+}
+
+.garden-reveal-box p {
+  color: var(--cream-soft);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.cake-controls {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   SCREEN 3: SPECIAL FRIENDSHIP LETTER (FLORAL ENVELOPE)
+   ========================================================================== */
+.letter-interaction-area {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  perspective: 1200px;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* Floral Envelope Sealed State */
+.floral-envelope {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 290px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #1b3d2f 0%, #10241b 100%);
+  border-radius: 16px;
+  border: 1px solid var(--garden-glass-border);
+  box-shadow: 0 20px 48px rgba(6, 18, 14, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.floral-envelope:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 55px rgba(110, 231, 183, 0.35);
+}
+
+.envelope-floral-vines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.env-vine {
+  position: absolute;
+  font-size: 1.25rem;
+  opacity: 0.85;
+}
+
+.v-top-left { top: 12px; left: 14px; }
+.v-top-right { top: 12px; right: 14px; }
+.v-bot-left { bottom: 12px; left: 14px; }
+.v-bot-right { bottom: 12px; right: 14px; }
+
+.floral-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 250px solid transparent;
+  border-right: 250px solid transparent;
+  border-top: 150px solid #234d3c;
+  transform-origin: top center;
+  transition: transform 0.6s ease;
+  z-index: 3;
+}
+
+.floral-seal {
+  position: relative;
+  z-index: 5;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fbcfe8, #f472b6, #db2777);
+  border: 3px solid #fffbeb;
+  box-shadow: 0 0 28px rgba(244, 114, 182, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #0b1513;
+  transition: transform 0.3s ease;
+}
+
+.floral-seal:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.seal-icon {
+  font-size: 1.8rem;
+}
+
+.seal-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.garden-instruction {
+  position: absolute;
+  bottom: 22px;
+  font-size: 0.9rem;
+  color: var(--mint-light);
+  background: rgba(14, 28, 22, 0.75);
+  padding: 4px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--garden-glass-border);
+}
+
+/* Unfolded Letter Parchment with Botanical Aesthetic */
+.floral-parchment {
+  display: none;
+  background: linear-gradient(145deg, rgba(26, 44, 36, 0.96), rgba(15, 28, 22, 0.98));
+  border: 1px solid var(--garden-glass-border-pink);
+  border-radius: var(--radius-lg);
+  padding: 40px 44px;
+  text-align: left;
+  box-shadow: 0 20px 60px rgba(6, 18, 14, 0.8), 0 0 40px rgba(110, 231, 183, 0.2);
+  animation: letterSlideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+}
+
+.letter-floral-corners .corner-flower {
+  position: absolute;
+  font-size: 1.3rem;
+  opacity: 0.75;
+}
+
+.c-tl { top: 12px; left: 16px; }
+.c-tr { top: 12px; right: 16px; }
+
+@keyframes letterSlideDown {
+  0% { opacity: 0; transform: translateY(-30px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.letter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--garden-glass-border);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.letter-date {
+  font-size: 0.9rem;
+  color: var(--mint-light);
+  font-style: italic;
+}
+
+.floral-stamp {
+  border: 1px dashed var(--rose-pink);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--pastel-pink);
+}
+
+.letter-body {
+  line-height: 1.85;
+  color: var(--cream-soft);
+  font-size: 1.05rem;
+}
+
+.letter-greeting {
+  font-family: var(--font-cursive);
+  font-size: 2.2rem;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.letter-body p {
+  margin-bottom: 18px;
+}
+
+.letter-signoff {
+  margin-top: 26px;
+  font-size: 1.1rem;
+}
+
+.handwritten-signature {
+  display: inline-block;
+  font-family: var(--font-cursive);
+  font-size: 1.85rem;
+  color: var(--rose-pink);
+  margin-top: 6px;
+}
+
+.letter-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+  border-top: 1px solid var(--garden-glass-border);
+  padding-top: 16px;
+}
+
+/* ==========================================================================
+   SCREEN 4: MEMORIES GALLERY (GARDEN SCRAPBOOK)
+   ========================================================================== */
+.gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.custom-file-upload {
+  cursor: pointer;
+}
+
+.custom-file-upload input[type="file"] {
+  display: none;
+}
+
+.gallery-hint {
+  font-size: 0.88rem;
+  color: var(--mint-light);
+  font-style: italic;
+}
+
+.scrapbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 34px 24px;
+  width: 100%;
+  padding: 10px 0 20px;
+}
+
+/* Scrapbook Polaroid & 3D Flip */
+.polaroid-card-wrapper {
+  perspective: 1000px;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), z-index 0.4s ease;
+  z-index: 1;
+}
+
+.polaroid-card-wrapper.tilt-left { transform: rotate(-3deg); }
+.polaroid-card-wrapper.tilt-right { transform: rotate(3deg); }
+.polaroid-card-wrapper.tilt-left-subtle { transform: rotate(-1.5deg); }
+.polaroid-card-wrapper.tilt-right-subtle { transform: rotate(2deg); }
+
+.polaroid-card-wrapper:hover {
+  transform: rotate(0deg) scale(1.06) translateY(-8px);
+  z-index: 20;
+}
+
+.scrapbook-card {
+  position: relative;
+  width: 100%;
+}
+
+/* Pressed Flower Pin */
+.pressed-flower-pin {
+  position: absolute;
+  top: -14px;
+  right: 12px;
+  font-size: 1.3rem;
+  z-index: 12;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+/* Washi Tapes */
+.washi-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 22px;
+  opacity: 0.88;
+  border-radius: 2px;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.tape-mint {
+  background: rgba(167, 243, 208, 0.75);
+  border-left: 2px dashed rgba(16, 185, 129, 0.5);
+  border-right: 2px dashed rgba(16, 185, 129, 0.5);
+}
+
+.tape-rose {
+  background: rgba(251, 207, 232, 0.8);
+  border-left: 2px dashed rgba(244, 114, 182, 0.5);
+  border-right: 2px dashed rgba(244, 114, 182, 0.5);
+}
+
+.tape-cream {
+  background: rgba(254, 243, 199, 0.8);
+  border-left: 2px dashed rgba(251, 191, 36, 0.4);
+  border-right: 2px dashed rgba(251, 191, 36, 0.4);
+}
+
+.tape-lavender {
+  background: rgba(233, 213, 255, 0.75);
+  border-left: 2px dashed rgba(192, 132, 252, 0.4);
+  border-right: 2px dashed rgba(192, 132, 252, 0.4);
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  background: #fffdfa;
+  border-radius: 8px;
+  box-shadow: 0 14px 30px rgba(6, 18, 14, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.8);
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  padding: 14px 14px 18px;
+}
+
+.polaroid-card-wrapper.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.polaroid-image-frame {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: #12221b;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.polaroid-card-wrapper:hover .polaroid-img {
+  transform: scale(1.05);
+}
+
+.expand-indicator {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(14, 28, 22, 0.8);
+  color: #fff;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.polaroid-card-wrapper:hover .expand-indicator {
+  opacity: 1;
+}
+
+.polaroid-caption {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.caption-text {
+  font-family: var(--font-cursive);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #173327;
+  line-height: 1.2;
+}
+
+.caption-date {
+  font-size: 0.72rem;
+  color: #4b7a63;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Scrapbook Card Back (Secret Note) */
+.scrapbook-back {
+  transform: rotateY(180deg);
+  background: #fbfdf9;
+  border-radius: 6px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.scrapbook-back h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #1a4231;
+  margin-bottom: 12px;
+}
+
+.scrapbook-back p {
+  font-family: var(--font-cursive);
+  font-size: 1.25rem;
+  color: #265942;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.back-tag {
+  display: inline-block;
+  background: rgba(110, 231, 183, 0.2);
+  color: #047857;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+/* ==========================================================================
+   SCREEN 5: REASONS WHY SHE IS SPECIAL (FLORAL CARDS & HEARTS)
+   ========================================================================== */
+.garden-tracker-box {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto 34px;
+  background: rgba(18, 36, 29, 0.75);
+  padding: 15px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--garden-glass-border);
+}
+
+.tracker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.tracker-count {
+  color: var(--mint-glow);
+}
+
+.garden-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.garden-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #6ee7b7, #f472b6, #fbbf24);
+  border-radius: 4px;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 12px rgba(110, 231, 183, 0.6);
+}
+
+.garden-reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.floral-reason-card {
+  padding: 24px 22px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-botanical-accent {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 1.3rem;
+  opacity: 0.75;
+}
+
+.card-heart-pulse {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  font-size: 1.1rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.floral-reason-card.unlocked .card-heart-pulse {
+  opacity: 0.9;
+  animation: heartPulseAnim 1.6s infinite ease-in-out;
+}
+
+@keyframes heartPulseAnim {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+.floral-reason-card:hover {
+  transform: translateY(-4px);
+  background: var(--bg-garden-card-hover);
+  border-color: var(--mint-glow);
+}
+
+.floral-reason-card.unlocked {
+  border-color: var(--rose-pink);
+  background: linear-gradient(135deg, rgba(34, 60, 48, 0.85), rgba(20, 38, 30, 0.88));
+  box-shadow: 0 8px 30px rgba(110, 231, 183, 0.25);
+}
+
+.reason-icon-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.floral-icon {
+  font-size: 1.8rem;
+}
+
+.garden-badge-status {
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--garden-glass-border);
+  color: var(--mint-light);
+}
+
+.floral-reason-card.unlocked .garden-badge-status {
+  background: rgba(244, 114, 182, 0.25);
+  border-color: var(--rose-pink);
+  color: #fff;
+}
+
+.reason-title {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.reason-preview {
+  font-size: 0.92rem;
+  color: var(--mint-light);
+  font-style: italic;
+  display: block;
+}
+
+.floral-reason-card.unlocked .reason-preview {
+  display: none;
+}
+
+.reason-details {
+  display: none;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--cream-soft);
+  margin-top: 10px;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.floral-reason-card.unlocked .reason-details {
+  display: block;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Achievement Banner with Garden Garland */
+.garden-achievement-banner {
+  display: none;
+  align-items: center;
+  gap: 18px;
+  max-width: 620px;
+  margin: 10px auto;
+  padding: 22px 28px;
+  background: linear-gradient(135deg, rgba(27, 56, 42, 0.92), rgba(16, 36, 26, 0.94));
+  border: 2px solid var(--mint-glow);
+  box-shadow: 0 0 38px rgba(110, 231, 183, 0.45);
+  text-align: left;
+  animation: bannerPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bannerPop {
+  0% { opacity: 0; transform: scale(0.9) translateY(15px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.achievement-icon {
+  font-size: 2.5rem;
+}
+
+.achievement-info h3 {
+  color: var(--mint-light);
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.achievement-info p {
+  color: var(--cream-soft);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   SCREEN 6: FINAL CELEBRATION (FAIRY LIGHTS, PETALS & SPARKS)
+   ========================================================================== */
+.finale-layout .main-finale-title {
+  font-size: clamp(2.3rem, 5.8vw, 3.9rem);
+  margin-bottom: 16px;
+}
+
+.garden-grand-card {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto 34px;
+  padding: 40px 38px;
+  border: 1px solid var(--garden-glass-border-pink);
+  box-shadow: 0 25px 60px rgba(6, 18, 14, 0.8), 0 0 50px rgba(110, 231, 183, 0.3);
+}
+
+.floral-crown {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  filter: drop-shadow(0 0 18px rgba(244, 114, 182, 0.85));
+  animation: crownHover 3s infinite ease-in-out;
+}
+
+@keyframes crownHover {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+  50% { transform: translateX(-50%) translateY(-8px) rotate(4deg); }
+}
+
+.grand-heading {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.grand-message {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--cream-soft);
+  margin-bottom: 26px;
+  font-style: italic;
+}
+
+/* Dynamic Garden Fortune Widget */
+.garden-fortune-widget {
+  background: rgba(12, 24, 19, 0.7);
+  border: 1px dashed var(--mint-glow);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.fortune-label {
+  font-size: 0.84rem;
+  color: var(--mint-light);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.fortune-text {
+  font-family: var(--font-cursive);
+  font-size: 1.55rem;
+  color: var(--rose-pink);
+  line-height: 1.4;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+}
+
+.finale-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   BOTTOM NAVIGATION BAR
+   ========================================================================== */
+.garden-nav-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 78px;
+  background: rgba(14, 28, 23, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--garden-glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  z-index: 100;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--trans-smooth);
+  border: none;
+}
+
+.garden-prev-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--garden-glass-border);
+  color: var(--mint-light);
+}
+
+.garden-prev-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fff;
+  color: #fff;
+  transform: translateX(-3px);
+}
+
+.garden-prev-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.garden-next-btn {
+  background: linear-gradient(135deg, #f472b6 0%, #a7f3d0 100%);
+  color: #0b1513;
+  box-shadow: 0 4px 18px rgba(110, 231, 183, 0.4);
+  font-weight: 700;
+}
+
+.garden-next-btn:hover {
+  transform: translateX(3px) scale(1.02);
+  box-shadow: 0 6px 24px rgba(244, 114, 182, 0.6);
+}
+
+.screen-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.screen-counter-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.screen-name-text {
+  font-size: 0.78rem;
+  color: var(--mint-light);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* ==========================================================================
+   LIGHTBOX MODAL FOR ZOOMING POLAROIDS
+   ========================================================================== */
+.lightbox-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-modal.active {
+  display: flex;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(7, 18, 14, 0.88);
+  backdrop-filter: blur(15px);
+}
+
+.lightbox-content {
+  position: relative;
+  z-index: 2;
+  max-width: 460px;
+  width: 100%;
+  animation: zoomIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes zoomIn {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.lightbox-close-btn {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--trans-fast);
+}
+
+.lightbox-close-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.1);
+}
+
+.scrapbook-polaroid {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 16px 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.lightbox-caption {
+  margin-top: 16px;
+  font-family: var(--font-cursive);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #173327;
+  text-align: center;
+}
+
+/* Floating Heart / Petal Particle Spawner */
+.floating-heart-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 998;
+  animation: heartFloatUp 2.8s forwards ease-out;
+}
+
+@keyframes heartFloatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-80px) scale(1.2) rotate(18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-180px) scale(1) rotate(-18deg);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES (FULL MOBILE RESPONSIVENESS)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .top-nav {
+    padding: 0 14px;
+    height: 62px;
+  }
+
+  .logo-text {
+    font-size: 0.94rem;
+  }
+
+  .stepper-dots {
+    gap: 6px;
+  }
+
+  .step-dot {
+    width: 28px;
+    height: 28px;
+    font-size: 0.76rem;
+  }
+
+  .pill-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .presentation-wrapper {
+    margin-top: 62px;
+    margin-bottom: 72px;
+    padding: 18px 12px;
+  }
+
+  .floral-parchment {
+    padding: 26px 20px;
+  }
+
+  .letter-greeting {
+    font-size: 1.75rem;
+  }
+
+  .handwritten-signature {
+    font-size: 1.5rem;
+  }
+
+  .garden-nav-bar {
+    height: 72px;
+    padding: 0 14px;
+  }
+
+  .nav-btn {
+    padding: 10px 16px;
+    font-size: 0.88rem;
+  }
+
+  .scrapbook-grid {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px 16px;
+  }
+
+  .garden-cake-stage {
+    transform: scale(0.88);
+    margin: 0 auto 15px;
+  }
+
+  .garden-gate-stage {
+    transform: scale(0.92);
+  }
+}
+
+@media (max-width: 480px) {
+  .top-nav .logo-tag {
+    display: none;
+  }
+
+  .top-nav {
+    justify-content: space-around;
+  }
+
+  .stepper-dots {
+    gap: 5px;
+  }
+
+  .step-dot {
+    width: 26px;
+    height: 26px;
+    font-size: 0.72rem;
+  }
+
+  .garden-grand-card {
+    padding: 28px 18px;
+  }
+
+  .fortune-text {
+    font-size: 1.3rem;
+  }
+
+  .floral-seal {
+    width: 80px;
+    height: 80px;
+  }
+
+  .seal-icon {
+    font-size: 1.5rem;
+  }
+}
